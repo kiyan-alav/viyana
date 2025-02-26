@@ -34,14 +34,11 @@ export async function POST(req: Request) {
     }
 
     const accessToken = generateAccessToken({
-      email,
       id: existingUser._id,
       role: existingUser.role,
     });
     const refreshToken = generateRefreshToken({
-      email,
       id: existingUser._id,
-      role: existingUser.role,
     });
 
     await User.findOneAndUpdate(
@@ -68,6 +65,11 @@ export async function POST(req: Request) {
     response.headers.append(
       "Set-Cookie",
       `refreshToken=${refreshToken}; Path=/; HttpOnly; Secure; SameSite=Strict`
+    );
+
+    response.headers.append(
+      "Set-Cookie",
+      `role=${existingUser.role}; Path=/; HttpOnly; Secure; SameSite=Strict`
     );
 
     return response;

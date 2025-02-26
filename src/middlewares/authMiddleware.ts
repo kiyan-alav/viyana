@@ -1,7 +1,30 @@
-import { NextRequest } from "next/server";
+import { MAIN_PATH } from "@/routes/path";
+import * as jose from "jose";
+import { NextRequest, NextResponse } from "next/server";
+import { roleMiddleWare } from "./roleMiddleware";
 
-export function authMiddleware(req: NextRequest) {
-    
-  
-    console.log("authMiddleware", req.cookies);
+const secret = new TextEncoder().encode(process.env.AccessTokenSecretKey);
+
+export async function authMiddleware(req: NextRequest) {
+  const accessToken = req.cookies.get("accessToken")?.value;
+
+  if (!accessToken) {
+    return NextResponse.redirect(new URL(MAIN_PATH.auth, req.url));
+  }
+
+  try {
+    const tokenPayload = await jose.jwtVerify(accessToken, secret);
+
+    if (!tokenPayload) {
+      return NextResponse.redirect(new URL(MAIN_PATH.auth, req.url));
+    }
+
+    const roleResponse = roleMiddleWare(req);
+    if (roleResponse) return roleResponse;
+
+    return NextResponse.next();
+  } catch (error) {
+    console.error("Error ❌", error);
+    return NextResponse.redirect(new URL(MAIN_PATH.auth, req.url));
+  }
 }

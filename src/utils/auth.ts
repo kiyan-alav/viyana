@@ -19,7 +19,7 @@ export const generateAccessToken = (data: Record<string, string>) => {
     { ...data },
     process.env.AccessTokenSecretKey as string,
     {
-      expiresIn: "60s",
+      expiresIn: "86400s",
     }
   );
   return token;
