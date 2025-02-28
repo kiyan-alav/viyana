@@ -58,7 +58,7 @@ export async function GET() {
       path: "/",
     });
 
-    return Response.json({ message: "توکن جدید صادر شد" }, { status: 200 });
+    return Response.json({ message: "توکن جدید صادر شد" }, { status: 201 });
   } catch (error) {
     return Response.json({ message: error }, { status: 500 });
   }

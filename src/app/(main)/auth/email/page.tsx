@@ -25,7 +25,7 @@ function LoginWithEmail() {
       })
     ).unwrap();
 
-    if (response.status === 201) {
+    if (response.status === 200) {
       setEmail("");
       setPassword("");
       router.replace(MAIN_PATH.home);

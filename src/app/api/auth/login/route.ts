@@ -53,7 +53,7 @@ export async function POST(req: Request) {
         message: "با موفقیت وارد شدید",
       },
       {
-        status: 201,
+        status: 200,
       }
     );
 
