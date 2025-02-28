@@ -11,10 +11,11 @@ import {
   DrawerFooter,
   DrawerHeader,
 } from "@heroui/drawer";
-import { useDisclosure, User } from "@heroui/react";
 import HorizontalProductCard from "./HorizontalProductCard";
 import { MAIN_PATH, USER_PANEL_PATH } from "@/routes/path";
 import logo from "@/public/images/logo.png";
+import { useDisclosure } from "@heroui/use-disclosure";
+import { User } from "@heroui/user";
 
 function Header() {
   const {
