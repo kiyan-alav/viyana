@@ -1,22 +1,25 @@
-import { cookies } from "next/headers";
+"use server"
+import {cookies} from "next/headers";
 
 export async function getUserData() {
-  const accessToken = (await cookies()).get("accessToken")?.value;
+    const accessToken = (await cookies()).get("accessToken")?.value;
 
-  if (!accessToken) {
-    return null;
-  }
+    if (!accessToken) {
+        return null;
+    }
 
-  const res = await fetch("http://localhost:3000/api/auth/me", {
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    cache: "no-store",
-  });
+    const res = await fetch("http://localhost:3002/api/auth/me", {
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+    });
 
-  if (!res.ok) {
-    return null;
-  }
+    console.log("res ==>", res)
 
-  return res.json();
+    if (!res.ok) {
+        return null;
+    }
+
+    return res.json();
 }
