@@ -1,11 +1,16 @@
 import Header from "../modules/Header";
 import Footer from "../modules/Footer";
+import { getUserData } from "@/utils/serverHelpers";
 
-export default function MainLayout({
+export default async function MainLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const userData = await getUserData();
+
+  console.log("userData ==>", userData);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
