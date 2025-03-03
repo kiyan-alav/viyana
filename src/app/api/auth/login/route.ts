@@ -59,17 +59,17 @@ export async function POST(req: Request) {
 
     response.headers.append(
       "Set-Cookie",
-      `accessToken=${accessToken}; Path=/; HttpOnly; Secure; SameSite=Strict`
+      `accessToken=${accessToken}; Path=/; HttpOnly; SameSite=Strict`
     );
 
     response.headers.append(
       "Set-Cookie",
-      `refreshToken=${refreshToken}; Path=/; HttpOnly; Secure; SameSite=Strict`
+      `refreshToken=${refreshToken}; Path=/; HttpOnly; SameSite=Strict`
     );
 
     response.headers.append(
       "Set-Cookie",
-      `role=${existingUser.role}; Path=/; HttpOnly; Secure; SameSite=Strict`
+      `role=${existingUser.role}; Path=/; HttpOnly; SameSite=Strict`
     );
 
     return response;

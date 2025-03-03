@@ -8,18 +8,11 @@ interface MyJwtPayload extends JwtPayload {
     id: string;
 }
 
-export async function GET(req) {
+export async function GET() {
     try {
         await connectToDB();
-        console.log(req.cookies)
-
         const cookieStore = await cookies();
-
-        console.log("All cookies ==>", cookieStore.getAll());
-
         const accessToken = cookieStore.get("accessToken")?.value;
-
-        console.log("accessToken ==>", accessToken)
 
         if (!accessToken) {
             return Response.json(
@@ -43,7 +36,7 @@ export async function GET(req) {
         }
 
         return Response.json(
-            {message: "اطلاعات کاربر", verifiedUser},
+            {message: "اطلاعات کاربر", data: verifiedUser},
             {status: 200}
         );
     } catch (error) {

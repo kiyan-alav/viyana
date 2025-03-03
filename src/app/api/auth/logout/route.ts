@@ -1,6 +1,5 @@
 import connectToDB from "@/configs/db";
 import { cookies } from "next/headers";
-import User from "@/models/User";
 
 export async function POST() {
   try {
@@ -19,10 +18,6 @@ export async function POST() {
     (await cookieStore).delete("refreshToken");
     (await cookieStore).delete("role");
 
-    if (refreshToken) {
-      await User.deleteOne({ refreshToken: refreshToken.value });
-    }
-
     const response = Response.json(
       {
         message: "با موفقیت خارج شدید",
@@ -34,15 +29,15 @@ export async function POST() {
 
     response.headers.append(
       "Set-Cookie",
-      "accessToken=; Path=/; HttpOnly; Secure; SameSite=Strict"
+      "accessToken=; Path=/; HttpOnly; SameSite=Strict"
     );
     response.headers.append(
       "Set-Cookie",
-      "refreshToken=; Path=/; HttpOnly; Secure; SameSite=Strict"
+      "refreshToken=; Path=/; HttpOnly; SameSite=Strict"
     );
     response.headers.append(
       "Set-Cookie",
-      `role=; Path=/; Path=/; HttpOnly; Secure; SameSite=Strict`
+      `role=; Path=/; Path=/; HttpOnly; SameSite=Strict`
     );
 
     return response;

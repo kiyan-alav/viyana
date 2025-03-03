@@ -9,7 +9,7 @@ export default async function MainLayout({
 }>) {
   const userData = await getUserData();
 
-  console.log("userData ==>", userData);
+  console.log("* userData ==>", userData);
 
   return (
     <div className="min-h-screen flex flex-col">
