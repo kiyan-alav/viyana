@@ -1,9 +1,9 @@
 import axiosInstance from "@/utils/axios";
-import { ME, REFRESH_TOKEN } from "../endPoints";
+import { REFRESH_TOKEN } from "../endPoints";
 
-export const getMe = async function () {
-  return await axiosInstance.get(ME);
-};
+// export const getMe = async function () {
+//   return await axiosInstance.get(ME);
+// };
 
 export const getRefreshToken = async function () {
   return await axiosInstance.get(REFRESH_TOKEN);
