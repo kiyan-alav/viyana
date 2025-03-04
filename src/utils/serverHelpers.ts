@@ -11,7 +11,7 @@ export async function getUserData() {
   const res = await fetch("http://localhost:3002/api/auth/me", {
     cache: "no-store",
     headers: {
-      Cookie: cookies().toString(),
+      Cookie: (await cookies()).toString(),
     },
   });
 

@@ -47,7 +47,6 @@ export async function GET() {
 
     const newAccessToken = generateAccessToken({
       id: tokenPayload.id,
-      email: tokenPayload.email,
       role: tokenPayload.role,
     });
 
