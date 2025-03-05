@@ -6,7 +6,6 @@ import User from "@/models/User";
 
 interface MyJwtPayload extends JwtPayload {
   id: string;
-  email: string;
   role: string;
 }
 
@@ -18,47 +17,48 @@ export async function GET() {
     const refreshToken = cookieStore.get("refreshToken")?.value;
 
     if (!refreshToken) {
+      return Response.json({ message: "لطفاً وارد شوید" }, { status: 401 });
+    }
+
+    let refreshTokenPayload: MyJwtPayload;
+    try {
+      refreshTokenPayload = verifyRefreshToken(refreshToken) as MyJwtPayload;
+    } catch (error) {
+      console.log("Invalid Refresh Token:", error);
+      cookieStore.delete("accessToken");
+      cookieStore.delete("refreshToken");
       return Response.json(
-        { message: "توکن وجود ندارد، لطفاً وارد شوید" },
+        { message: "نشست شما منقضی شده، لطفاً وارد شوید" },
         { status: 401 }
       );
     }
 
-    const tokenPayload = verifyRefreshToken(refreshToken) as MyJwtPayload;
+    const userExists = await User.exists({ _id: refreshTokenPayload.id });
 
-    if (!tokenPayload) {
-      return Response.json({ message: "توکن نامعتبر است" }, { status: 401 });
-    }
-
-    const verifiedUser = await User.findById(tokenPayload.id).select("_id");
-
-    if (!verifiedUser) {
+    if (!userExists) {
+      cookieStore.delete("accessToken");
+      cookieStore.delete("refreshToken");
       return Response.json({ message: "کاربر یافت نشد" }, { status: 404 });
     }
 
-    const isValidToken = await User.findOne({
-      _id: tokenPayload.id,
-      refreshToken,
-    });
-
-    if (!isValidToken) {
-      return Response.json({ message: "توکن نامعتبر است" }, { status: 401 });
-    }
-
     const newAccessToken = generateAccessToken({
-      id: tokenPayload.id,
-      role: tokenPayload.role,
+      id: refreshTokenPayload.id,
+      role: refreshTokenPayload.role,
     });
 
-    (await cookies()).set("accessToken", newAccessToken, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "strict",
-      path: "/",
-    });
+    const response = Response.json(
+      { message: "اکسس توکن جدید صادر شد" },
+      { status: 201 }
+    );
 
-    return Response.json({ message: "توکن جدید صادر شد" }, { status: 201 });
+    response.headers.append(
+      "Set-Cookie",
+      `accessToken=${newAccessToken}; Path=/; HttpOnly; SameSite=Strict`
+    );
+
+    return response;
   } catch (error) {
-    return Response.json({ message: error }, { status: 500 });
+    console.error("Error in refresh token API:", error);
+    return Response.json({ message: "خطای سرور" }, { status: 500 });
   }
 }

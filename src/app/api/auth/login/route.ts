@@ -39,6 +39,7 @@ export async function POST(req: Request) {
     });
     const refreshToken = generateRefreshToken({
       id: existingUser._id,
+      role: existingUser.role,
     });
 
     await User.findOneAndUpdate(
