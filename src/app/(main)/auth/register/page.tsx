@@ -22,7 +22,7 @@ function SignUp() {
   const registerHandler = async function (event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const response = await dispatch(
+    const status = await dispatch(
       registerNewUserToServer({
         firstName,
         lastName,
@@ -32,7 +32,7 @@ function SignUp() {
       })
     ).unwrap();
 
-    if (response.status === 201) {
+    if (status === 201) {
       setFirstName("");
       setLastName("");
       setMobile("");

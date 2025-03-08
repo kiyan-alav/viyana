@@ -18,14 +18,14 @@ function LoginWithEmail() {
   const loginHandler = async function (event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const response = await dispatch(
+    const status = await dispatch(
       loginUserToServer({
         email,
         password,
       })
     ).unwrap();
 
-    if (response.status === 200) {
+    if (status === 200) {
       setEmail("");
       setPassword("");
       router.replace(MAIN_PATH.home);

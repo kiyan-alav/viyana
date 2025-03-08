@@ -17,7 +17,7 @@ export async function GET() {
     if (!accessToken) {
       return Response.json(
         { message: "توکن وجود ندارد، لطفاً وارد شوید" },
-        { status: 401 }
+        { status: 400 }
       );
     }
 
@@ -36,7 +36,7 @@ export async function GET() {
     }
 
     const verifiedUser = await User.findById(tokenPayload.id).select(
-      "-password"
+      "email firstName lastName mobile _id mobile"
     );
 
     if (!verifiedUser) {

@@ -1,8 +1,10 @@
 import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
-import authSlice from "@/redux/slice/AuthSlice";
+import authReducer from "@/redux/slice/AuthSlice";
 
 const store = configureStore({
-  reducer: { authSlice },
+  reducer: {
+    authReducer: authReducer,
+  },
 });
 
 export default store;

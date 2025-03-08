@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     if (!existingUser) {
       return Response.json(
         { message: "کاربری با این ایمیل وجود ندارد" },
-        { status: 400 }
+        { status: 404 }
       );
     }
 
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     if (!isCorrectPasswordWithHash) {
       return Response.json(
         { message: "ایمیل یا پسورد اشتباه است" },
-        { status: 401 }
+        { status: 400 }
       );
     }
 

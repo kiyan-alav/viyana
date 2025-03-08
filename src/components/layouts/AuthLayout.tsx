@@ -12,7 +12,7 @@ export default function AuthLayout() {
         radius="full"
         color="primary"
         variant="light"
-        defaultSelectedKey="email"
+        defaultSelectedKey={MAIN_PATH.authEmail}
         selectedKey={pathname}
         onSelectionChange={(key) => router.push(key as string)}
       >
