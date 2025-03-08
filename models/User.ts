@@ -3,11 +3,14 @@ import mongoose, { Document, Schema } from "mongoose";
 interface IUser extends Document {
   firstName: string;
   lastName: string;
+  fullName: string;
   mobile: string;
   email: string;
   password: string;
   role: "USER" | "ADMIN";
   refreshToken?: string;
+  avatar?: string;
+  isActive: boolean;
 }
 
 const UserSchema = new Schema<IUser>(
@@ -36,15 +39,27 @@ const UserSchema = new Schema<IUser>(
     },
     role: {
       type: String,
+      enum: ["USER", "ADMIN"],
       default: "USER",
     },
     refreshToken: {
       type: String,
     },
+    avatar: {
+      type: String,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
   },
   { timestamps: true }
 );
 
-const User = mongoose.models.User || mongoose.model("User", UserSchema);
+UserSchema.virtual("fullName").get(function () {
+  return `${this.firstName} ${this.lastName}`;
+});
+
+const User = mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
 
 export default User;
