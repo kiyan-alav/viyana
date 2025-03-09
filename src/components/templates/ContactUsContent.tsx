@@ -1,9 +1,9 @@
 "use client";
-import { Icon } from "@iconify/react";
+import dynamic from "next/dynamic";
 import { Form } from "@heroui/form";
 import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
-import dynamic from "next/dynamic";
+import { Icon } from "@iconify/react";
 
 const ContactUsMap = dynamic(
   () => import("@/components/modules/ContactUsMap"),

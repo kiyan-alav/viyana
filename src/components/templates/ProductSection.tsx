@@ -1,6 +1,6 @@
-import ProductItem from "../modules/ProductItem";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
+import ProductItem from "../modules/ProductItem";
 
 interface ProductSectionProps {
   title: string;

@@ -1,6 +1,6 @@
-import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { MAIN_PATH } from "@/routes/path";
+import { Icon } from "@iconify/react";
 
 function Footer() {
   return (

@@ -1,9 +1,9 @@
 import React from "react";
 import Image from "next/image";
-import TestProduct from "@/public/images/testproduct.jpg";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
+import { Icon } from "@iconify/react";
+import TestProduct from "@/public/images/testproduct.jpg";
 
 function AdminBannerItem() {
   const deleteMessageHandler = function (id: string) {

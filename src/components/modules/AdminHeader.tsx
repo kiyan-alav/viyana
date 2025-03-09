@@ -1,5 +1,5 @@
-import { Icon } from "@iconify/react";
 import { User } from "@heroui/user";
+import { Icon } from "@iconify/react";
 
 interface AdminHeaderProps {
   onOpenSidebar: VoidFunction;

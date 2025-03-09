@@ -1,10 +1,10 @@
 "use client";
-import { Input } from "@heroui/input";
-import { Button } from "@heroui/button";
 import { FormEvent, useState } from "react";
-import { Form } from "@heroui/react";
 import { useAppDispatch } from "@/redux/hooks";
 import { registerNewUserToServer } from "@/redux/slice/AuthSlice";
+import { Input } from "@heroui/input";
+import { Button } from "@heroui/button";
+import { Form } from "@heroui/react";
 import { MAIN_PATH } from "@/routes/path";
 import { useRouter } from "next/navigation";
 

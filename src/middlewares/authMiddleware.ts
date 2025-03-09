@@ -1,6 +1,6 @@
-import { MAIN_PATH } from "@/routes/path";
-import * as jose from "jose";
 import { NextRequest, NextResponse } from "next/server";
+import * as jose from "jose";
+import { MAIN_PATH } from "@/routes/path";
 import { roleMiddleWare } from "./roleMiddleware";
 
 const secret = new TextEncoder().encode(process.env.AccessTokenSecretKey);

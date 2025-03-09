@@ -1,12 +1,12 @@
 "use client";
+import { FormEvent, useState } from "react";
+import { useAppDispatch } from "@/redux/hooks";
+import { loginUserToServer } from "@/redux/slice/AuthSlice";
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
-import { FormEvent, useState } from "react";
 import { Form } from "@heroui/react";
 import { useRouter } from "next/navigation";
-import { useAppDispatch } from "@/redux/hooks";
 import { MAIN_PATH } from "@/routes/path";
-import { loginUserToServer } from "@/redux/slice/AuthSlice";
 
 function LoginWithEmail() {
   const router = useRouter();

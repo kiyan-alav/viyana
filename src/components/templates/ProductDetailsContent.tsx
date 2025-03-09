@@ -1,15 +1,15 @@
 "use client";
-import ProductDetailSlider from "@/components/templates/ProductDetailSlider";
 import Link from "next/link";
 import { MAIN_PATH } from "@/routes/path";
 import { Button } from "@heroui/button";
-import { Icon } from "@iconify/react";
 import {
   Accordion,
   AccordionItem,
   AccordionItemIndicatorProps,
 } from "@heroui/accordion";
+import { Icon } from "@iconify/react";
 import CommentSection from "@/components/templates/CommentSection";
+import ProductDetailSlider from "@/components/templates/ProductDetailSlider";
 
 function ProductDetailsContent() {
   return (

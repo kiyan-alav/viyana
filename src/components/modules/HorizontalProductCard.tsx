@@ -1,7 +1,7 @@
 import Image from "next/image";
-import TestProduct from "@/public/images/sample.webp";
 import Link from "next/link";
 import { MAIN_PATH } from "@/routes/path";
+import TestProduct from "@/public/images/sample.webp";
 
 function HorizontalProductCard() {
   return (

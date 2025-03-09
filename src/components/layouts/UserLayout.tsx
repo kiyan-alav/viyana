@@ -1,13 +1,13 @@
 "use client";
-import Image from "next/image";
-import TestBannerImg from "@/public/images/testProfileBanner.jpg";
-import Link from "next/link";
-import { Icon } from "@iconify/react";
-import { MAIN_PATH, USER_PANEL_PATH } from "@/routes/path";
-import { usePathname, useRouter } from "next/navigation";
 import React from "react";
-import { logoutUserToServer } from "@/redux/slice/AuthSlice";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
+import { logoutUserToServer } from "@/redux/slice/AuthSlice";
+import { MAIN_PATH, USER_PANEL_PATH } from "@/routes/path";
+import { Icon } from "@iconify/react";
+import TestBannerImg from "@/public/images/testProfileBanner.jpg";
 
 export default function UserLayout({
   children,

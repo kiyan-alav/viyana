@@ -3,7 +3,7 @@ import authReducer from "@/redux/slice/AuthSlice";
 
 const store = configureStore({
   reducer: {
-    authReducer: authReducer,
+    auth: authReducer,
   },
 });
 

@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
-import { Select, SelectItem, Slider, Switch } from "@heroui/react";
 import { usePathname } from "next/navigation";
+import { Select, SelectItem, Slider, Switch } from "@heroui/react";
 
 const categories = [
   { key: "1", label: "دسته بندی 1" },

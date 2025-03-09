@@ -1,6 +1,6 @@
 "use client";
-import { Tab, Tabs } from "@heroui/tabs";
 import { usePathname, useRouter } from "next/navigation";
+import { Tab, Tabs } from "@heroui/tabs";
 import { MAIN_PATH } from "@/routes/path";
 export default function AuthLayout() {
   const pathname = usePathname();

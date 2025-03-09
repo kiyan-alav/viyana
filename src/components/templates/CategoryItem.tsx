@@ -1,8 +1,8 @@
+import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@iconify/react";
-import TestCategory from "@/public/images/shop-logo-8.jpg";
-import Link from "next/link";
 import { MAIN_PATH } from "@/routes/path";
+import TestCategory from "@/public/images/shop-logo-8.jpg";
 
 function CategoryItem() {
   return (

@@ -6,7 +6,7 @@ export async function POST(req: Request) {
   try {
     await connectToDB();
     const body = await req.json();
-    const { firstName, lastName, email, mobile, password } = body;
+    const { firstName, lastName, email, mobile, password, avatar  } = body;
 
     const existingUser = await User.findOne({
       $or: [{ email }, { mobile }],
@@ -21,7 +21,8 @@ export async function POST(req: Request) {
 
     const hashedPassword = await hashPassword(password);
 
-    const allUser = await User.find({});
+    const isFirstUser = (await User.countDocuments()) === 0;
+    const role = isFirstUser ? "ADMIN" : "USER";
 
     await User.create({
       firstName,
@@ -29,7 +30,9 @@ export async function POST(req: Request) {
       email,
       mobile,
       password: hashedPassword,
-      role: allUser.length > 0 ? "USER" : "ADMIN",
+      role,
+      isActive: true,
+      avatar: avatar  || ""
     });
 
     return Response.json(

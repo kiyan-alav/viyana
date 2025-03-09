@@ -1,8 +1,8 @@
 "use client";
+import { useState } from "react";
 import { Form } from "@heroui/form";
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
-import { useState } from "react";
 import { Icon } from "@iconify/react";
 
 function ChangePassword() {

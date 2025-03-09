@@ -1,5 +1,5 @@
-import { MAIN_PATH } from "@/routes/path";
 import { NextRequest, NextResponse } from "next/server";
+import { MAIN_PATH } from "@/routes/path";
 
 export function roleMiddleWare(req: NextRequest) {
   const role = req.cookies.get("role")?.value;
