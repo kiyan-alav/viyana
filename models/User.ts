@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from "mongoose";
+require("@/models/Order");
 
 interface IUser extends Document {
   firstName: string;
@@ -11,6 +12,7 @@ interface IUser extends Document {
   refreshToken?: string;
   avatar?: string;
   isActive: boolean;
+  orders: mongoose.Types.ObjectId;
 }
 
 const UserSchema = new Schema<IUser>(
@@ -52,13 +54,15 @@ const UserSchema = new Schema<IUser>(
       type: Boolean,
       default: true,
     },
+    orders: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Order",
+      },
+    ],
   },
   { timestamps: true }
 );
-
-UserSchema.virtual("fullName").get(function () {
-  return `${this.firstName} ${this.lastName}`;
-});
 
 const User = mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
 

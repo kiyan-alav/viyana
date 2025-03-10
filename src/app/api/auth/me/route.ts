@@ -35,13 +35,9 @@ export async function GET() {
       return Response.json({ message: "توکن نامعتبر است" }, { status: 403 });
     }
 
-    const verifiedUser = await User.findById(tokenPayload.id).select(
-      "email firstName lastName mobile _id mobile"
-    ).lean();
-
-    if (verifiedUser) {
-      verifiedUser.fullName = `${verifiedUser.firstName} ${verifiedUser.lastName}`;
-    }
+    const verifiedUser = await User.findById(tokenPayload.id)
+      .select("email firstName lastName mobile _id mobile")
+      .lean();
 
     if (!verifiedUser) {
       return Response.json({ message: "کاربر یافت نشد" }, { status: 404 });

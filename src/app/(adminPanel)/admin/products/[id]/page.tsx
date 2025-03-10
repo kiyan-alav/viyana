@@ -68,7 +68,7 @@ function EditProduct() {
         ویرایش محصول
       </h2>
       <div className="flex flex-col gap-4 mt-4">
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-5 gap-4">
           <Input
             isRequired
             label="عنوان محصول"
@@ -91,9 +91,19 @@ function EditProduct() {
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
           />
+          <Input
+            label="تخفیف"
+            labelPlacement="outside"
+            type="text"
+            className="col-span-1 font-semibold"
+            classNames={{
+              inputWrapper:
+                "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
+            }}
+          />
           <Select
             isRequired
-            className="max-w-xs"
+            className="col-span-1 font-semibold"
             label="دسته بندی"
             labelPlacement="outside"
             classNames={{
@@ -134,7 +144,6 @@ function EditProduct() {
               inputWrapper:
                 "h-max bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
-            isRequired
             label="توضیحات تکمیلی"
             labelPlacement="outside"
           />

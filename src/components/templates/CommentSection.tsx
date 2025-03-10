@@ -54,7 +54,7 @@ function CommentSection() {
         <Textarea
           className="col-span-2 font-semibold"
           labelPlacement="outside"
-          label="پیام"
+          label="متن"
           isRequired
           errorMessage="لطفا نظر خود را وارد کنید"
           classNames={{
