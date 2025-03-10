@@ -41,7 +41,6 @@ function Header({isTokenExist}: IHeaderProps) {
 
     useEffect(() => {
         if (isTokenExist) {
-            console.log(11111111);
             dispatch(getMeFromServer());
         }
     }, [dispatch, isTokenExist]);

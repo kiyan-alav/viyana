@@ -22,7 +22,9 @@ import Swal from "sweetalert2";
 const tableColumns = [
   { label: "ردیف", key: "index" },
   { label: "فرستنده", key: "sender" },
+  { label: "ایمیل", key: "email" },
   { label: "تاریخ ارسال", key: "date" },
+  { label: "موضوع", key: "title" },
   { label: "", key: "action" },
 ];
 
@@ -30,12 +32,16 @@ const rows = [
   {
     index: 1,
     sender: "کیان علوی",
+    email: "test@test.com",
     date: "25 دی 1403",
+    title: "موضعو 1",
   },
   {
     index: 2,
     sender: "کیاوش علوی",
+    email: "test@test.com",
     date: "25 دی 1403",
+    title: "موضعو 2",
   },
 ];
 
@@ -80,7 +86,9 @@ function AdminMessagesTable() {
             <TableRow key={row.index}>
               <TableCell>{row.index}</TableCell>
               <TableCell>{row.sender}</TableCell>
+              <TableCell>{row.email}</TableCell>
               <TableCell>{row.date}</TableCell>
+              <TableCell>{row.title}</TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
                   <button

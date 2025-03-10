@@ -37,7 +37,11 @@ export async function GET() {
 
     const verifiedUser = await User.findById(tokenPayload.id).select(
       "email firstName lastName mobile _id mobile"
-    );
+    ).lean();
+
+    if (verifiedUser) {
+      verifiedUser.fullName = `${verifiedUser.firstName} ${verifiedUser.lastName}`;
+    }
 
     if (!verifiedUser) {
       return Response.json({ message: "کاربر یافت نشد" }, { status: 404 });
