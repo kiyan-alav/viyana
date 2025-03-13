@@ -1,5 +1,5 @@
 import axiosInstance from "@/utils/axios";
-import { LOGIN_USER, LOGOUT_USER, REGISTER_USER } from "../endPoints";
+import {LOGIN_USER, LOGOUT_USER, MESSAGE, REGISTER_USER} from "../endPoints";
 
 export type LoginUser = {
   email: string;
@@ -14,8 +14,15 @@ export type RegisterUser = {
   password: string;
 };
 
+export type SendMessage = {
+  sender: string
+  email: string
+  title: string
+  text: string
+}
+
 export const loginUser = async function (data: LoginUser) {
-  return await axiosInstance.post(LOGIN_USER, JSON.stringify(data));
+  return await axiosInstance.post(LOGIN_USER, data);
 };
 
 export const logoutUser = async function () {
@@ -23,5 +30,9 @@ export const logoutUser = async function () {
 };
 
 export const registerNewUser = async function (data: RegisterUser) {
-  return await axiosInstance.post(REGISTER_USER, JSON.stringify(data));
+  return await axiosInstance.post(REGISTER_USER, data);
 };
+
+export const sendMessage = async function (data: SendMessage){
+  return await axiosInstance.post(MESSAGE, data)
+}

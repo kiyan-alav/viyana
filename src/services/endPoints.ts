@@ -5,3 +5,11 @@ export const ME = "/api/auth/me";
 export const REFRESH_TOKEN = "/api/auth/refresh";
 export const REGISTER_USER = "/api/auth/register";
 // =========== END AUTH ENDPOINT ===========
+
+// =========== START MAIN ENDPOINT ===========
+export const MESSAGE = "/api/message"
+// =========== END MAIN ENDPOINT ===========
+
+// =========== START ADMIN ENDPOINT ===========
+export const ADMIN_MESSAGE = "/api/admin/message"
+// =========== END ADMIN ENDPOINT ===========

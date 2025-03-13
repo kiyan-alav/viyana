@@ -18,6 +18,10 @@ import {
 import { useDisclosure } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
+import {useAppDispatch, useAppSelector} from "@/redux/hooks";
+import {useEffect, useState} from "react";
+import {deleteMessageOfServer, getMessageListFromServer} from "@/redux/slice/AdminSlice";
+import moment from "moment-jalaali";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -45,8 +49,14 @@ const rows = [
   },
 ];
 
+moment.loadPersian({ usePersianDigits: false });
+
 function AdminMessagesTable() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const dispatch = useAppDispatch()
+  const {messageList} = useAppSelector(state => state.admin)
+
+  const [messageBody, setMessageBody] = useState("")
 
   const deleteMessageHandler = function (id: string) {
     Swal.fire({
@@ -61,10 +71,14 @@ function AdminMessagesTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        // call api
+        dispatch(deleteMessageOfServer(id))
       }
     });
   };
+
+  useEffect(() => {
+    dispatch(getMessageListFromServer())
+  }, [dispatch]);
 
   return (
     <>
@@ -82,23 +96,26 @@ function AdminMessagesTable() {
           ))}
         </TableHeader>
         <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.index}>
-              <TableCell>{row.index}</TableCell>
-              <TableCell>{row.sender}</TableCell>
-              <TableCell>{row.email}</TableCell>
-              <TableCell>{row.date}</TableCell>
-              <TableCell>{row.title}</TableCell>
+          {messageList.map((message, idx) => (
+            <TableRow key={idx}>
+              <TableCell>{idx + 1}</TableCell>
+              <TableCell>{message.sender ? message.sender : "-"}</TableCell>
+              <TableCell>{message.email}</TableCell>
+              <TableCell>{moment(message.createdAt).format("jD jMMMM jYYYY")}</TableCell>
+              <TableCell>{message.title  ? message.title : "-"}</TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
                   <button
-                    onClick={onOpen}
+                    onClick={() => {
+                      onOpen()
+                      setMessageBody(message.text  ? message.text : "-")
+                    }}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-blue-600"
                   >
                     <Icon icon="mdi:eye" width="24" height="24" />
                   </button>
                   <button
-                    onClick={() => deleteMessageHandler("11")}
+                    onClick={() => deleteMessageHandler(message._id)}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-red-600"
                   >
                     <Icon icon="mdi:trash" width="24" height="24" />
@@ -109,7 +126,9 @@ function AdminMessagesTable() {
           ))}
         </TableBody>
       </Table>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="sm">
+      <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="sm" onClose={() => {
+        setMessageBody("")
+      }}>
         <ModalContent>
           {(onClose) => (
             <>
@@ -118,12 +137,14 @@ function AdminMessagesTable() {
               </ModalHeader>
               <ModalBody className="flex flex-col gap-4">
                 <p className="text-palette-50 text-sm lg:text-base font-medium">
-                  لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                  استفاده از طراحان گرافیک است
+                  {messageBody}
                 </p>
               </ModalBody>
               <ModalFooter>
-                <Button color="danger" onPress={onClose}>
+                <Button color="danger" onPress={() => {
+                  onClose()
+                  setMessageBody("")
+                }}>
                   بستن
                 </Button>
               </ModalFooter>
