@@ -18,9 +18,12 @@ import {
 import { useDisclosure } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
-import {useAppDispatch, useAppSelector} from "@/redux/hooks";
-import {useEffect, useState} from "react";
-import {deleteMessageOfServer, getMessageListFromServer} from "@/redux/slice/AdminSlice";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { useEffect, useState } from "react";
+import {
+  deleteMessageOfServer,
+  getMessageListFromServer,
+} from "@/redux/slice/AdminSlice";
 import moment from "moment-jalaali";
 
 const tableColumns = [
@@ -32,31 +35,14 @@ const tableColumns = [
   { label: "", key: "action" },
 ];
 
-const rows = [
-  {
-    index: 1,
-    sender: "کیان علوی",
-    email: "test@test.com",
-    date: "25 دی 1403",
-    title: "موضعو 1",
-  },
-  {
-    index: 2,
-    sender: "کیاوش علوی",
-    email: "test@test.com",
-    date: "25 دی 1403",
-    title: "موضعو 2",
-  },
-];
-
 moment.loadPersian({ usePersianDigits: false });
 
 function AdminMessagesTable() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const dispatch = useAppDispatch()
-  const {messageList} = useAppSelector(state => state.admin)
+  const dispatch = useAppDispatch();
+  const { messageList } = useAppSelector((state) => state.admin);
 
-  const [messageBody, setMessageBody] = useState("")
+  const [messageBody, setMessageBody] = useState("");
 
   const deleteMessageHandler = function (id: string) {
     Swal.fire({
@@ -71,13 +57,13 @@ function AdminMessagesTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        dispatch(deleteMessageOfServer(id))
+        dispatch(deleteMessageOfServer(id));
       }
     });
   };
 
   useEffect(() => {
-    dispatch(getMessageListFromServer())
+    dispatch(getMessageListFromServer());
   }, [dispatch]);
 
   return (
@@ -89,26 +75,29 @@ function AdminMessagesTable() {
           td: "px-4 py-5 border-b border-gray-300 text-palette-50 text-sm lg:text-base font-medium",
           th: "px-4 py-5 font-semibold bg-gray-100 text-palette-50 text-sm lg:text-base",
         }}
+        
       >
         <TableHeader>
           {tableColumns.map((column) => (
             <TableColumn key={column.key}>{column.label}</TableColumn>
           ))}
         </TableHeader>
-        <TableBody>
+        <TableBody emptyContent={"چیزی برای نمایش وجود ندارد"}>
           {messageList.map((message, idx) => (
-            <TableRow key={idx}>
+            <TableRow key={message._id}>
               <TableCell>{idx + 1}</TableCell>
               <TableCell>{message.sender ? message.sender : "-"}</TableCell>
               <TableCell>{message.email}</TableCell>
-              <TableCell>{moment(message.createdAt).format("jD jMMMM jYYYY")}</TableCell>
-              <TableCell>{message.title  ? message.title : "-"}</TableCell>
+              <TableCell>
+                {moment(message.createdAt).format("jD jMMMM jYYYY")}
+              </TableCell>
+              <TableCell>{message.title ? message.title : "-"}</TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
                   <button
                     onClick={() => {
-                      onOpen()
-                      setMessageBody(message.text  ? message.text : "-")
+                      onOpen();
+                      setMessageBody(message.text ? message.text : "-");
                     }}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-blue-600"
                   >
@@ -126,9 +115,14 @@ function AdminMessagesTable() {
           ))}
         </TableBody>
       </Table>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="sm" onClose={() => {
-        setMessageBody("")
-      }}>
+      <Modal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        size="sm"
+        onClose={() => {
+          setMessageBody("");
+        }}
+      >
         <ModalContent>
           {(onClose) => (
             <>
@@ -141,10 +135,13 @@ function AdminMessagesTable() {
                 </p>
               </ModalBody>
               <ModalFooter>
-                <Button color="danger" onPress={() => {
-                  onClose()
-                  setMessageBody("")
-                }}>
+                <Button
+                  color="danger"
+                  onPress={() => {
+                    onClose();
+                    setMessageBody("");
+                  }}
+                >
                   بستن
                 </Button>
               </ModalFooter>
