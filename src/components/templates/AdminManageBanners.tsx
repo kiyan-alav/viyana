@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Icon } from "@iconify/react";
-import { useDisclosure } from "@heroui/react";
+import { Select, SelectItem, useDisclosure } from "@heroui/react";
 import {
   Modal,
   ModalBody,
@@ -12,19 +12,25 @@ import {
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
 import AdminBannerItem from "@/components/templates/AdminBannerItem";
+import Image from "next/image";
+
+const imageTypes = [
+  { key: "SQUARE", label: "بنر مربع" },
+  { key: "RECTANGLE", label: "بنر مستطیل" },
+];
 
 function AdminManageBanners() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   const [bannerImgFile, setBannerImgFile] = useState<string | File | null>(
-    null
+    null,
   );
   const [bannerImgDisplay, setBannerImgDisplay] = useState<
     string | File | null
   >(null);
 
   const onFileSelectCategoryImage = (
-    event: React.ChangeEvent<HTMLInputElement>
+    event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -83,6 +89,11 @@ function AdminManageBanners() {
               </ModalHeader>
               <ModalBody className="flex flex-col gap-4">
                 <Input label="لینک بنر" type="text" />
+                <Select label="نوع بنر">
+                  {imageTypes.map((animal) => (
+                    <SelectItem key={animal.key}>{animal.label}</SelectItem>
+                  ))}
+                </Select>
                 <div className="">
                   {!bannerImgFile && (
                     <label
@@ -103,11 +114,12 @@ function AdminManageBanners() {
                     </label>
                   )}
                   {bannerImgFile && (
-                    <div className="border border-solid rounded-lg w-36 h-24">
-                      <img
+                    <div className="border border-solid rounded-lg w-36 h-24 relative">
+                      <Image
                         src={bannerImgDisplay as string}
-                        alt="cateogory"
-                        className="w-full h-full"
+                        alt="category"
+                        fill
+                        className="rounded-lg"
                       />
                     </div>
                   )}

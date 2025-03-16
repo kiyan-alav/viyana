@@ -29,7 +29,7 @@ function SignUp() {
         mobile,
         email,
         password,
-      })
+      }),
     ).unwrap();
 
     if (status === 201) {

@@ -17,19 +17,19 @@ export async function POST(req: Request) {
     if (!existingUser) {
       return Response.json(
         { message: "کاربری با این ایمیل وجود ندارد" },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
     const isCorrectPasswordWithHash = await verifyPassword(
       password,
-      existingUser.password
+      existingUser.password,
     );
 
     if (!isCorrectPasswordWithHash) {
       return Response.json(
         { message: "ایمیل یا پسورد اشتباه است" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
       { email },
       {
         $set: { refreshToken },
-      }
+      },
     );
 
     const response = Response.json(
@@ -55,22 +55,22 @@ export async function POST(req: Request) {
       },
       {
         status: 200,
-      }
+      },
     );
 
     response.headers.append(
       "Set-Cookie",
-      `accessToken=${accessToken}; Path=/; HttpOnly; SameSite=Strict`
+      `accessToken=${accessToken}; Path=/; HttpOnly; SameSite=Strict`,
     );
 
     response.headers.append(
       "Set-Cookie",
-      `refreshToken=${refreshToken}; Path=/; HttpOnly; SameSite=Strict`
+      `refreshToken=${refreshToken}; Path=/; HttpOnly; SameSite=Strict`,
     );
 
     response.headers.append(
       "Set-Cookie",
-      `role=${existingUser.role}; Path=/; HttpOnly; SameSite=Strict`
+      `role=${existingUser.role}; Path=/; HttpOnly; SameSite=Strict`,
     );
 
     return response;
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
       { message: error },
       {
         status: 500,
-      }
+      },
     );
   }
 }

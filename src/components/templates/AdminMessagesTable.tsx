@@ -75,7 +75,6 @@ function AdminMessagesTable() {
           td: "px-4 py-5 border-b border-gray-300 text-palette-50 text-sm lg:text-base font-medium",
           th: "px-4 py-5 font-semibold bg-gray-100 text-palette-50 text-sm lg:text-base",
         }}
-        
       >
         <TableHeader>
           {tableColumns.map((column) => (

@@ -17,7 +17,7 @@ export async function GET() {
     if (!accessToken) {
       return Response.json(
         { message: "توکن وجود ندارد، لطفاً وارد شوید" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -29,7 +29,7 @@ export async function GET() {
       if (error.name === "TokenExpiredError") {
         return Response.json(
           { message: "اکسس توکن منقضی شده است" },
-          { status: 401 }
+          { status: 401 },
         );
       }
       return Response.json({ message: "توکن نامعتبر است" }, { status: 403 });
@@ -45,7 +45,7 @@ export async function GET() {
 
     return Response.json(
       { message: "اطلاعات کاربر", data: verifiedUser },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.log(error);

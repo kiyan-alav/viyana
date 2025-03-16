@@ -44,14 +44,14 @@ function AdminCategoryTable() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   const [categoryImgFile, setCategoryImgFile] = useState<string | File | null>(
-    null
+    null,
   );
   const [categoryImgDisplay, setCategoryImgDisplay] = useState<
     string | File | null
   >(null);
 
   const onFileSelectCategoryImage = (
-    event: React.ChangeEvent<HTMLInputElement>
+    event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
     if (file) {

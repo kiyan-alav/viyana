@@ -1,4 +1,5 @@
 "use client";
+
 import Link from "next/link";
 import { MAIN_PATH } from "@/routes/path";
 import { Button } from "@heroui/button";

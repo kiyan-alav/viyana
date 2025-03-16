@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { Accordion, AccordionItem } from "@heroui/accordion";
 
 export default function AboutUsAccordion() {

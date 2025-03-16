@@ -29,7 +29,7 @@ export async function GET() {
       cookieStore.delete("refreshToken");
       return Response.json(
         { message: "نشست شما منقضی شده، لطفاً وارد شوید" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -48,12 +48,12 @@ export async function GET() {
 
     const response = Response.json(
       { message: "اکسس توکن جدید صادر شد" },
-      { status: 201 }
+      { status: 201 },
     );
 
     response.headers.append(
       "Set-Cookie",
-      `accessToken=${newAccessToken}; Path=/; HttpOnly; SameSite=Strict`
+      `accessToken=${newAccessToken}; Path=/; HttpOnly; SameSite=Strict`,
     );
 
     return response;
