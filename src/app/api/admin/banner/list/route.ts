@@ -4,7 +4,7 @@ import Banner from "@/models/Banner";
 export async function GET() {
   try {
     await connectToDB();
-    const bannersList = await Banner.find().select("-__v -updatedAt");
+    const bannersList = await Banner.find().select("-__v");
 
     return Response.json({ data: bannersList }, { status: 200 });
   } catch (e) {

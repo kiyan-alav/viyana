@@ -1,7 +1,7 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { Select, SelectItem, useDisclosure } from "@heroui/react";
+import { Select, Selection, SelectItem, useDisclosure } from "@heroui/react";
 import {
   Modal,
   ModalBody,
@@ -13,6 +13,13 @@ import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
 import AdminBannerItem from "@/components/templates/AdminBannerItem";
 import Image from "next/image";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import {
+  getBannerListFromServer,
+  postNewBannerToServer,
+} from "@/redux/slice/AdminSlice";
+import { toast } from "react-toastify";
+import { TOAST_OPTIONS } from "@/utils/Toast";
 
 const imageTypes = [
   { key: "SQUARE", label: "بنر مربع" },
@@ -21,7 +28,11 @@ const imageTypes = [
 
 function AdminManageBanners() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const dispatch = useAppDispatch();
+  const { bannerList } = useAppSelector((state) => state.admin);
 
+  const [link, setLink] = useState("");
+  const [type, setType] = useState<Selection>(new Set([]));
   const [bannerImgFile, setBannerImgFile] = useState<string | File | null>(
     null,
   );
@@ -43,6 +54,25 @@ function AdminManageBanners() {
     }
   };
 
+  const handleSubmitNewBanner = function () {
+    const formData = new FormData();
+
+    if (!bannerImgFile || !link || !type) {
+      toast.error("لطفا تمامی فیلد ها را پر کنید", TOAST_OPTIONS);
+      return;
+    }
+
+    formData.append("image", bannerImgFile);
+    formData.append("link", link.includes("https") ? link : `https://${link}`);
+    formData.append("type", Object.values(type)[0]);
+
+    dispatch(postNewBannerToServer(formData));
+  };
+
+  useEffect(() => {
+    dispatch(getBannerListFromServer());
+  }, [dispatch]);
+
   return (
     <div className="flex flex-col gap-4">
       <button
@@ -58,11 +88,16 @@ function AdminManageBanners() {
             بنر مربع
           </h2>
           <div className="flex flex-wrap gap-8">
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
+            {bannerList
+              .filter((banner) => banner.type === "SQUARE")
+              .map((banner) => (
+                <AdminBannerItem key={banner._id} {...banner} />
+              ))}
+            {bannerList.length === 0 && (
+              <h2 className="text-sm font-semibold mx-auto">
+                چیزی برای نمایش وجود ندارد
+              </h2>
+            )}
           </div>
         </div>
         <div className="flex flex-col gap-8">
@@ -70,17 +105,30 @@ function AdminManageBanners() {
             بنر مستطیل
           </h2>
           <div className="flex flex-wrap gap-8">
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
-            <AdminBannerItem />
+            {bannerList
+              .filter((banner) => banner.type === "RECTANGLE")
+              .map((banner) => (
+                <AdminBannerItem key={banner._id} {...banner} />
+              ))}
+            {bannerList.length === 0 && (
+              <h2 className="text-sm font-semibold mx-auto">
+                چیزی برای نمایش وجود ندارد
+              </h2>
+            )}
           </div>
         </div>
       </div>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="sm">
+      <Modal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        size="sm"
+        onClose={() => {
+          setLink("");
+          setType(new Set([]));
+          setBannerImgFile("");
+          setBannerImgDisplay("");
+        }}
+      >
         <ModalContent>
           {(onClose) => (
             <>
@@ -88,10 +136,19 @@ function AdminManageBanners() {
                 ویرایش یا افزودن دسته بندی
               </ModalHeader>
               <ModalBody className="flex flex-col gap-4">
-                <Input label="لینک بنر" type="text" />
-                <Select label="نوع بنر">
-                  {imageTypes.map((animal) => (
-                    <SelectItem key={animal.key}>{animal.label}</SelectItem>
+                <Input
+                  label="لینک بنر"
+                  type="text"
+                  value={link}
+                  onValueChange={setLink}
+                />
+                <Select
+                  label="نوع بنر"
+                  onSelectionChange={setType}
+                  selectedKeys={type}
+                >
+                  {imageTypes.map((type) => (
+                    <SelectItem key={type.key}>{type.label}</SelectItem>
                   ))}
                 </Select>
                 <div className="">
@@ -149,12 +206,24 @@ function AdminManageBanners() {
               <ModalFooter>
                 <Button
                   color="success"
-                  onPress={onClose}
+                  onPress={() => {
+                    handleSubmitNewBanner();
+                    onClose();
+                  }}
                   className="text-white"
                 >
                   ثبت
                 </Button>
-                <Button color="danger" onPress={onClose}>
+                <Button
+                  color="danger"
+                  onPress={() => {
+                    onClose();
+                    setLink("");
+                    setType(new Set([]));
+                    setBannerImgFile("");
+                    setBannerImgDisplay("");
+                  }}
+                >
                   بستن
                 </Button>
               </ModalFooter>

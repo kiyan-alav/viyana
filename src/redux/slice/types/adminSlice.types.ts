@@ -6,3 +6,15 @@ export interface MessageList {
   text: string;
   createdAt: string;
 }
+
+// export type EditBannerToServerParam = {
+//   id: string;
+//   data: FormData;
+// };
+
+export interface BannerList {
+  _id: string;
+  link: string;
+  image: string;
+  type: string;
+}
