@@ -1,0 +1,76 @@
+import connectToDB from "@/configs/db";
+import { isValidObjectId } from "mongoose";
+import Category from "@/models/Category";
+import path from "path";
+import * as fs from "fs";
+import { writeFile } from "fs/promises";
+
+export async function DELETE(_, { params }) {
+  try {
+    await connectToDB();
+    const { id } = await params;
+
+    if (!id || !isValidObjectId(id)) {
+      return Response.json({ message: "شناسه معتبر نیست!" }, { status: 400 });
+    }
+
+    await Category.findByIdAndDelete(id);
+    return Response.json(
+      { message: "دسته بندی با موفقیت حذف شد" },
+      { status: 200 },
+    );
+  } catch (e) {
+    return Response.json({ message: e }, { status: 500 });
+  }
+}
+
+export async function PATCH(req, { params }) {
+  try {
+    await connectToDB();
+    const { id } = await params;
+
+    if (!id || !isValidObjectId(id)) {
+      return Response.json({ message: "شناسه معتبر نیست!" }, { status: 400 });
+    }
+
+    const category = await Category.findById(id);
+    if (!category) {
+      return Response.json({ message: "بنر یافت نشد!" }, { status: 404 });
+    }
+
+    const formData = await req.formData();
+    const image = formData.get("image") as File;
+    const name = formData.get("name") as string;
+
+    let updatedData: { image: string; name: string } = {};
+
+    if (image) {
+      const bytes = await image.arrayBuffer();
+      const buffer = Buffer.from(bytes);
+
+      const uploadDir = path.join(process.cwd(), "public/uploads");
+      await fs.promises.mkdir(uploadDir, { recursive: true });
+
+      const fileName = `${Date.now()}-${image.name}`;
+      const filePath = path.join(uploadDir, fileName);
+      await writeFile(filePath, buffer);
+
+      updatedData.image = `/uploads/${fileName}`;
+    }
+
+    if (name) {
+      updatedData.name = name;
+    }
+
+    if (Object.keys(updatedData).length > 0) {
+      await Category.updateOne({ _id: id }, { $set: updatedData });
+    }
+
+    return Response.json(
+      { message: "دسته بندی با موفقیت بروزرسانی شد" },
+      { status: 200 },
+    );
+  } catch (e) {
+    return Response.json({ message: e }, { status: 500 });
+  }
+}

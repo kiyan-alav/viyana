@@ -1,8 +1,16 @@
 import axiosInstance from "@/utils/axios";
-import { ADMIN_BANNER } from "@/services/endPoints";
+import { ADMIN_BANNER, ADMIN_CATEGORY } from "@/services/endPoints";
 
 export const createNewBanner = async function (data: FormData) {
   return await axiosInstance.post(`${ADMIN_BANNER}/new`, data, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+};
+
+export const createNewCategory = async function (data: FormData) {
+  return await axiosInstance.post(`${ADMIN_CATEGORY}/new`, data, {
     headers: {
       "Content-Type": "multipart/form-data",
     },

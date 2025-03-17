@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Table,
@@ -22,6 +22,16 @@ import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
 import { Input } from "@heroui/input";
 import TestCategory from "@/public/images/shop-logo-8.jpg";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { toast } from "react-toastify";
+import { TOAST_OPTIONS } from "@/utils/Toast";
+import {
+  deleteCategoryOfServer,
+  editCategoryToServer,
+  getCategoryListFromServer,
+  postNewCategoryToServer,
+} from "@/redux/slice/AdminSlice";
+import category from "@/models/Category";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -42,13 +52,18 @@ const rows = [
 
 function AdminCategoryTable() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const dispatch = useAppDispatch();
+  const { categoryList } = useAppSelector((state) => state.admin);
 
+  const [name, setName] = useState("");
   const [categoryImgFile, setCategoryImgFile] = useState<string | File | null>(
     null,
   );
   const [categoryImgDisplay, setCategoryImgDisplay] = useState<
     string | File | null
   >(null);
+  const [isEdit, setIsEdit] = useState(false);
+  const [categoryId, setCategoryId] = useState("");
 
   const onFileSelectCategoryImage = (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -64,6 +79,48 @@ function AdminCategoryTable() {
     }
   };
 
+  const addNewCategoryHandler = function () {
+    if (!name || !categoryImgFile || !categoryImgDisplay) {
+      toast.error("لطفا تمامی فیلد ها را پر کنید", TOAST_OPTIONS);
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("image", categoryImgFile);
+
+    dispatch(postNewCategoryToServer(formData));
+  };
+
+  const editCategoryHandler = function (id: string) {
+    Swal.fire({
+      title: "آیا از تایید اطلاعات اطمینان داید؟",
+      icon: "warning",
+      confirmButtonText: "بله",
+      showCancelButton: true,
+      cancelButtonText: "خیر",
+      customClass: {
+        confirmButton: "bg-green-600",
+        cancelButton: "bg-red-600",
+      },
+    }).then(({ value }) => {
+      if (value) {
+        const formData = new FormData();
+
+        if (name) formData.append("name", name);
+        if (categoryImgFile instanceof File)
+          formData.append("image", categoryImgFile);
+
+        dispatch(
+          editCategoryToServer({
+            id,
+            data: formData,
+          }),
+        );
+      }
+    });
+  };
+
   const deleteMessageHandler = function (id: string) {
     Swal.fire({
       title: "آیا میخواهید دسته بندی مورد نظر را از لیست حذف کنید؟",
@@ -77,10 +134,14 @@ function AdminCategoryTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        // call api
+        dispatch(deleteCategoryOfServer(id));
       }
     });
   };
+
+  useEffect(() => {
+    dispatch(getCategoryListFromServer());
+  }, [dispatch]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -104,26 +165,29 @@ function AdminCategoryTable() {
             <TableColumn key={column.key}>{column.label}</TableColumn>
           ))}
         </TableHeader>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.index}>
-              <TableCell>{row.index}</TableCell>
+        <TableBody emptyContent={"چیزی برای نمایش وجود ندارد"}>
+          {categoryList.map((category, index) => (
+            <TableRow key={category._id}>
+              <TableCell>{index + 1}</TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full overflow-hidden">
-                    <Image
-                      src={TestCategory}
-                      alt="logo"
-                      className="w-full h-full"
-                    />
+                  <div className="w-10 h-10 rounded-full overflow-hidden relative">
+                    <Image src={category.image} alt="logo" fill />
                   </div>
-                  <span>{row.category}</span>
+                  <span>{category.name}</span>
                 </div>
               </TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
                   <button
-                    onClick={onOpen}
+                    onClick={() => {
+                      setIsEdit(true);
+                      onOpen();
+                      setName(category.name);
+                      setCategoryImgDisplay(category.image);
+                      setCategoryImgFile(category.image);
+                      setCategoryId(category._id);
+                    }}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-blue-600"
                   >
                     <Icon
@@ -133,7 +197,7 @@ function AdminCategoryTable() {
                     />
                   </button>
                   <button
-                    onClick={() => deleteMessageHandler("11")}
+                    onClick={() => deleteMessageHandler(category._id)}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-red-600"
                   >
                     <Icon icon="mdi:trash" width="24" height="24" />
@@ -144,7 +208,18 @@ function AdminCategoryTable() {
           ))}
         </TableBody>
       </Table>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="sm">
+      <Modal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        size="sm"
+        onClose={() => {
+          setName("");
+          setCategoryImgDisplay("");
+          setCategoryImgFile("");
+          setCategoryId("");
+          setIsEdit(false);
+        }}
+      >
         <ModalContent>
           {(onClose) => (
             <>
@@ -152,7 +227,12 @@ function AdminCategoryTable() {
                 ویرایش یا افزودن دسته بندی
               </ModalHeader>
               <ModalBody className="flex flex-col gap-4">
-                <Input label="نام دسته بندی" type="text" />
+                <Input
+                  label="نام دسته بندی"
+                  type="text"
+                  onValueChange={setName}
+                  value={name}
+                />
                 <div className="">
                   {!categoryImgFile && (
                     <label
@@ -181,6 +261,13 @@ function AdminCategoryTable() {
                       />
                     </div>
                   )}
+                  {/*{(category?.imagePath && !categoryImgFile) && (*/}
+                  {/*    <div className="border border-solid rounded-lg w-36 h-24">*/}
+                  {/*      <img src={podcastEpisode?.imagePath} alt="sliderBanner"*/}
+                  {/*           className="w-full h-full"/>*/}
+                  {/*    </div>*/}
+                  {/*)}*/}
+
                   <input
                     type="file"
                     id="cateogory"
@@ -207,12 +294,34 @@ function AdminCategoryTable() {
               <ModalFooter>
                 <Button
                   color="success"
-                  onPress={onClose}
+                  onPress={() => {
+                    if (isEdit) {
+                      editCategoryHandler(categoryId);
+                    } else {
+                      addNewCategoryHandler();
+                    }
+                    onClose();
+                    setName("");
+                    setCategoryImgDisplay("");
+                    setCategoryImgFile("");
+                    setCategoryId("");
+                    setIsEdit(false);
+                  }}
                   className="text-white"
                 >
                   ثبت
                 </Button>
-                <Button color="danger" onPress={onClose}>
+                <Button
+                  color="danger"
+                  onPress={() => {
+                    onClose();
+                    setName("");
+                    setCategoryImgDisplay("");
+                    setCategoryImgFile("");
+                    setCategoryId("");
+                    setIsEdit(false);
+                  }}
+                >
                   بستن
                 </Button>
               </ModalFooter>

@@ -1,11 +1,71 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { getBannerList, getMessageList } from "@/services/admin/get";
-import { BannerList, MessageList } from "@/redux/slice/types/adminSlice.types";
-import { deleteBanner, deleteMessage } from "@/services/admin/delete";
+import {
+  getBannerList,
+  getCategoryList,
+  getMessageList,
+} from "@/services/admin/get";
+import {
+  BannerList,
+  CategoryList,
+  EditFormDataToServerParam,
+  MessageList,
+} from "@/redux/slice/types/adminSlice.types";
+import {
+  deleteBanner,
+  deleteCategory,
+  deleteMessage,
+} from "@/services/admin/delete";
 import { toast } from "react-toastify";
 import { TOAST_OPTIONS } from "@/utils/Toast";
-import { createNewBanner } from "@/services/admin/post";
+import { createNewBanner, createNewCategory } from "@/services/admin/post";
+import { editCategory } from "@/services/admin/patch";
 // import { editBanner } from "@/services/admin/patch";
+
+// -------------------- START CATEGORY --------------------
+export const getCategoryListFromServer = createAsyncThunk(
+  "admin/getCategoryListFromServer",
+  async () => {
+    const response = await getCategoryList();
+    if (response.status === 200) {
+      return response.data.data;
+    }
+  },
+);
+
+export const postNewCategoryToServer = createAsyncThunk(
+  "admin/postNewBannerToServer",
+  async (data: FormData, { dispatch }) => {
+    const response = await createNewCategory(data);
+    if (response.status === 201) {
+      toast.success(response.data.message, TOAST_OPTIONS);
+      dispatch(getCategoryListFromServer());
+    }
+  },
+);
+
+export const deleteCategoryOfServer = createAsyncThunk(
+  "admin/deleteCategoryOfServer",
+  async (id: string, { dispatch }) => {
+    const response = await deleteCategory(id);
+    if (response.status === 200) {
+      toast.success(response.data.message, TOAST_OPTIONS);
+      dispatch(getCategoryListFromServer());
+    }
+  },
+);
+
+export const editCategoryToServer = createAsyncThunk(
+  "admin/editCategoryToServer",
+  async ({ id, data }: EditFormDataToServerParam, { dispatch }) => {
+    const response = await editCategory(id, data);
+    if (response.status === 200) {
+      toast.success(response.data.message, TOAST_OPTIONS);
+      dispatch(getCategoryListFromServer());
+    }
+  },
+);
+
+// -------------------- END CATEGORY --------------------
 
 // -------------------- START BANNER --------------------
 export const getBannerListFromServer = createAsyncThunk(
@@ -80,11 +140,13 @@ export const deleteMessageOfServer = createAsyncThunk(
 interface InitialState {
   messageList: MessageList[];
   bannerList: BannerList[];
+  categoryList: CategoryList[];
 }
 
 const initialState: InitialState = {
   messageList: [],
   bannerList: [],
+  categoryList: [],
 };
 
 const slice = createSlice({
@@ -99,6 +161,9 @@ const slice = createSlice({
       })
       .addCase(getBannerListFromServer.fulfilled, (state, action) => {
         state.bannerList = action.payload;
+      })
+      .addCase(getCategoryListFromServer.fulfilled, (state, action) => {
+        state.categoryList = action.payload;
       });
   },
 });
