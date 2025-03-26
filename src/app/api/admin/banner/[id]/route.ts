@@ -3,7 +3,13 @@ import { isValidObjectId } from "mongoose";
 import Banner from "@/models/Banner";
 import path from "path";
 import * as fs from "fs";
-import { writeFile } from "fs/promises";
+import {unlink, writeFile} from "fs/promises";
+
+interface IBanner {
+  link: string;
+  image?: string;
+  type: "SQUARE" | "RECTANGLE";
+}
 
 export async function DELETE(_, { params }) {
   try {
@@ -14,10 +20,18 @@ export async function DELETE(_, { params }) {
       return Response.json({ message: "شناسه معتبر نیست!" }, { status: 400 });
     }
 
-    const foundedBanner = await Banner.findById(id);
-
+    const foundedBanner = await Banner.findById(id).lean() as IBanner;
     if (!foundedBanner) {
       return Response.json({ message: "یافت نشد!" }, { status: 404 });
+    }
+
+    if (foundedBanner.image) {
+      const imagePath = path.join(process.cwd(), "public", foundedBanner.image);
+      try {
+        await unlink(imagePath);
+      } catch (err) {
+        console.error("خطا در حذف فایل:", err);
+      }
     }
 
     await Banner.deleteOne({ _id: id });

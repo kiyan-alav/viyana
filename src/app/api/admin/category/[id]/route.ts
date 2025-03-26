@@ -3,7 +3,12 @@ import { isValidObjectId } from "mongoose";
 import Category from "@/models/Category";
 import path from "path";
 import * as fs from "fs";
-import { writeFile } from "fs/promises";
+import { writeFile, unlink } from "fs/promises";
+
+interface ICategory {
+  name: string;
+  image?: string;
+}
 
 export async function DELETE(_, { params }) {
   try {
@@ -12,6 +17,20 @@ export async function DELETE(_, { params }) {
 
     if (!id || !isValidObjectId(id)) {
       return Response.json({ message: "شناسه معتبر نیست!" }, { status: 400 });
+    }
+
+    const category = await Category.findById(id).lean() as ICategory;
+    if (!category) {
+      return Response.json({ message: "دسته بندی یافت نشد!" }, { status: 404 });
+    }
+
+    if (category.image) {
+      const imagePath = path.join(process.cwd(), "public", category.image);
+      try {
+        await unlink(imagePath);
+      } catch (err) {
+        console.error("خطا در حذف فایل:", err);
+      }
     }
 
     await Category.findByIdAndDelete(id);

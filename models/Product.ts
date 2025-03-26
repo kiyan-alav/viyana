@@ -32,6 +32,7 @@ const ProductSchema = new Schema<IProduct>({
   },
   discount: {
     type: Number,
+    default: null
   },
   specifications: {
     type: String,
@@ -39,6 +40,7 @@ const ProductSchema = new Schema<IProduct>({
   },
   details: {
     type: String,
+    default: null
   },
   productImages: [
     {

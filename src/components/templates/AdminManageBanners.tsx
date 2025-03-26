@@ -93,7 +93,7 @@ function AdminManageBanners() {
               .map((banner) => (
                 <AdminBannerItem key={banner._id} {...banner} />
               ))}
-            {bannerList.length === 0 && (
+            {bannerList.filter((banner) => banner.type === "SQUARE").length === 0 && (
               <h2 className="text-sm font-semibold mx-auto">
                 چیزی برای نمایش وجود ندارد
               </h2>
@@ -110,7 +110,7 @@ function AdminManageBanners() {
               .map((banner) => (
                 <AdminBannerItem key={banner._id} {...banner} />
               ))}
-            {bannerList.length === 0 && (
+            {bannerList.filter((banner) => banner.type === "RECTANGLE").length === 0 && (
               <h2 className="text-sm font-semibold mx-auto">
                 چیزی برای نمایش وجود ندارد
               </h2>
