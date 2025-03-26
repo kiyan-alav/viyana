@@ -19,7 +19,7 @@ function NewProduct() {
   const [productImgDisplays, setProductImgDisplays] = useState<string[]>([]);
 
   const onFileSelectProductImage = (
-    event: React.ChangeEvent<HTMLInputElement>,
+    event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
     if (file && productImgFiles.length < 3) {
@@ -36,7 +36,7 @@ function NewProduct() {
 
   const replaceImage = (
     index: number,
-    event: React.ChangeEvent<HTMLInputElement>,
+    event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
     if (file) {

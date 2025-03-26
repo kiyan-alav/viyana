@@ -3,7 +3,7 @@ import { isValidObjectId } from "mongoose";
 import Banner from "@/models/Banner";
 import path from "path";
 import * as fs from "fs";
-import {unlink, writeFile} from "fs/promises";
+import { unlink, writeFile } from "fs/promises";
 
 interface IBanner {
   link: string;
@@ -11,7 +11,10 @@ interface IBanner {
   type: "SQUARE" | "RECTANGLE";
 }
 
-export async function DELETE(_, { params }) {
+export async function DELETE(
+  _: Request,
+  { params }: { params: { id: string } }
+) {
   try {
     await connectToDB();
     const { id } = await params;
@@ -20,7 +23,10 @@ export async function DELETE(_, { params }) {
       return Response.json({ message: "شناسه معتبر نیست!" }, { status: 400 });
     }
 
-    const foundedBanner = await Banner.findById(id).lean() as IBanner;
+    const foundedBanner = (await Banner.findById(
+      id
+    ).lean()) as unknown as IBanner;
+
     if (!foundedBanner) {
       return Response.json({ message: "یافت نشد!" }, { status: 404 });
     }
@@ -41,7 +47,10 @@ export async function DELETE(_, { params }) {
   }
 }
 
-export async function PATCH(req, { params }) {
+export async function PATCH(
+  req: Request,
+  { params }: { params: { id: string } }
+) {
   try {
     await connectToDB();
     const { id } = await params;
@@ -60,7 +69,7 @@ export async function PATCH(req, { params }) {
     const link = formData.get("link") as string;
     const type = formData.get("type") as string;
 
-    let updatedData: { image: string; link: string; type: string } = {};
+    const updatedData: { image?: string; link?: string; type?: string } = {};
 
     if (file) {
       const bytes = await file.arrayBuffer();
@@ -85,7 +94,7 @@ export async function PATCH(req, { params }) {
 
     return Response.json(
       { message: "بنر با موفقیت بروزرسانی شد" },
-      { status: 200 },
+      { status: 200 }
     );
   } catch (e) {
     return Response.json({ message: e }, { status: 500 });

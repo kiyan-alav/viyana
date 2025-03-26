@@ -22,7 +22,7 @@ function LoginWithEmail() {
       loginUserToServer({
         email,
         password,
-      }),
+      })
     ).unwrap();
 
     if (status === 200) {

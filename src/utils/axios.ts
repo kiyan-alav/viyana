@@ -13,7 +13,7 @@ const axiosInstance: AxiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   (config) => config,
-  (error: AxiosError) => Promise.reject(error),
+  (error: AxiosError) => Promise.reject(error)
 );
 
 axiosInstance.interceptors.response.use(
@@ -34,7 +34,7 @@ axiosInstance.interceptors.response.use(
     }
 
     return Promise.reject(errorMessage);
-  },
+  }
 );
 
 export default axiosInstance;

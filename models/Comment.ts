@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 require("@/models/Product");
 
 interface IComment extends Document {

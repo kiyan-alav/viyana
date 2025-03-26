@@ -6,11 +6,16 @@ import * as fs from "fs";
 import { writeFile, unlink } from "fs/promises";
 
 interface ICategory {
+  _id: string;
+  _v: number;
   name: string;
   image?: string;
 }
 
-export async function DELETE(_, { params }) {
+export async function DELETE(
+  _: Request,
+  { params }: { params: { id: string } }
+) {
   try {
     await connectToDB();
     const { id } = await params;
@@ -19,7 +24,9 @@ export async function DELETE(_, { params }) {
       return Response.json({ message: "شناسه معتبر نیست!" }, { status: 400 });
     }
 
-    const category = await Category.findById(id).lean() as ICategory;
+    const category: ICategory | null = (await Category.findById(
+      id
+    ).lean()) as unknown as ICategory;
     if (!category) {
       return Response.json({ message: "دسته بندی یافت نشد!" }, { status: 404 });
     }
@@ -36,14 +43,17 @@ export async function DELETE(_, { params }) {
     await Category.findByIdAndDelete(id);
     return Response.json(
       { message: "دسته بندی با موفقیت حذف شد" },
-      { status: 200 },
+      { status: 200 }
     );
   } catch (e) {
     return Response.json({ message: e }, { status: 500 });
   }
 }
 
-export async function PATCH(req, { params }) {
+export async function PATCH(
+  req: Request,
+  { params }: { params: { id: string } }
+) {
   try {
     await connectToDB();
     const { id } = await params;
@@ -61,7 +71,7 @@ export async function PATCH(req, { params }) {
     const image = formData.get("image") as File;
     const name = formData.get("name") as string;
 
-    let updatedData: { image: string; name: string } = {};
+    const updatedData: { image?: string; name?: string } = {};
 
     if (image) {
       const bytes = await image.arrayBuffer();
@@ -87,7 +97,7 @@ export async function PATCH(req, { params }) {
 
     return Response.json(
       { message: "دسته بندی با موفقیت بروزرسانی شد" },
-      { status: 200 },
+      { status: 200 }
     );
   } catch (e) {
     return Response.json({ message: e }, { status: 500 });

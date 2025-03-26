@@ -2,7 +2,10 @@ import connectToDB from "@/configs/db";
 import Message from "@/models/Message";
 import { isValidObjectId } from "mongoose";
 
-export async function DELETE(_, { params }) {
+export async function DELETE(
+  _: Request,
+  { params }: { params: { id: string } }
+) {
   try {
     await connectToDB();
     const { id } = await params;

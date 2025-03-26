@@ -8,7 +8,7 @@ export const hashPassword = async function (password: string) {
 
 export const verifyPassword = async (
   password: string,
-  hashedPassword: string,
+  hashedPassword: string
 ) => {
   const isValid = await bcrypt.compare(password, hashedPassword);
   return isValid;
@@ -20,7 +20,7 @@ export const generateAccessToken = (data: Record<string, string>) => {
     process.env.AccessTokenSecretKey as string,
     {
       expiresIn: "4h",
-    },
+    }
   );
   return token;
 };
@@ -31,7 +31,7 @@ export const generateRefreshToken = (data: Record<string, string>) => {
     process.env.RefreshTokenSecretKey as string,
     {
       expiresIn: "15d",
-    },
+    }
   );
   return token;
 };
@@ -39,7 +39,7 @@ export const generateRefreshToken = (data: Record<string, string>) => {
 export const verifyAccessToken = function (token: string) {
   const decodedToken = jsonWebToken.verify(
     token,
-    process.env.AccessTokenSecretKey as string,
+    process.env.AccessTokenSecretKey as string
   );
   return decodedToken;
 };
@@ -47,7 +47,7 @@ export const verifyAccessToken = function (token: string) {
 export const verifyRefreshToken = function (token: string) {
   const decodedToken = jsonWebToken.verify(
     token,
-    process.env.RefreshTokenSecretKey as string,
+    process.env.RefreshTokenSecretKey as string
   );
   return decodedToken;
 };

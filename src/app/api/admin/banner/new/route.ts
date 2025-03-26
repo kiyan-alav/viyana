@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     if (!file || !type) {
       return Response.json(
         { message: "عدم دریافت کامل اطلاعات" },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
 
     return Response.json(
       { message: "اطلاعات با موفقیت ثبت شد" },
-      { status: 201 },
+      { status: 201 }
     );
   } catch (error) {
     return Response.json({ message: error }, { status: 500 });

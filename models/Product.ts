@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 require("@/models/Category");
 
 interface IProduct extends Document {
@@ -32,7 +33,7 @@ const ProductSchema = new Schema<IProduct>({
   },
   discount: {
     type: Number,
-    default: null
+    default: null,
   },
   specifications: {
     type: String,
@@ -40,7 +41,7 @@ const ProductSchema = new Schema<IProduct>({
   },
   details: {
     type: String,
-    default: null
+    default: null,
   },
   productImages: [
     {

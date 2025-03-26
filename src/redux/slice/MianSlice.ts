@@ -11,7 +11,7 @@ export const sendMessageToServer = createAsyncThunk(
       toast.success(response.data.message, TOAST_OPTIONS);
       return response.status;
     }
-  },
+  }
 );
 
 const slice = createSlice({

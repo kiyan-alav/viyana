@@ -9,18 +9,10 @@ import { deleteBannerOfServer } from "@/redux/slice/AdminSlice";
 type AdminBannerItemProps = {
   image: string;
   link: string;
-  type: string;
   _id: string;
-  onSetDataEdit: VoidFunction;
 };
 
-function AdminBannerItem({
-  link,
-  image,
-  type,
-  _id,
-  onSetDataEdit,
-}: AdminBannerItemProps) {
+function AdminBannerItem({ link, image, _id }: AdminBannerItemProps) {
   const dispatch = useAppDispatch();
 
   const deleteMessageHandler = function (id: string) {

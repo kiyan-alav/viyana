@@ -29,7 +29,7 @@ export const getCategoryListFromServer = createAsyncThunk(
     if (response.status === 200) {
       return response.data.data;
     }
-  },
+  }
 );
 
 export const postNewCategoryToServer = createAsyncThunk(
@@ -40,7 +40,7 @@ export const postNewCategoryToServer = createAsyncThunk(
       toast.success(response.data.message, TOAST_OPTIONS);
       dispatch(getCategoryListFromServer());
     }
-  },
+  }
 );
 
 export const deleteCategoryOfServer = createAsyncThunk(
@@ -51,7 +51,7 @@ export const deleteCategoryOfServer = createAsyncThunk(
       toast.success(response.data.message, TOAST_OPTIONS);
       dispatch(getCategoryListFromServer());
     }
-  },
+  }
 );
 
 export const editCategoryToServer = createAsyncThunk(
@@ -62,7 +62,7 @@ export const editCategoryToServer = createAsyncThunk(
       toast.success(response.data.message, TOAST_OPTIONS);
       dispatch(getCategoryListFromServer());
     }
-  },
+  }
 );
 
 // -------------------- END CATEGORY --------------------
@@ -75,7 +75,7 @@ export const getBannerListFromServer = createAsyncThunk(
     if (response.status === 200) {
       return response.data.data;
     }
-  },
+  }
 );
 
 export const postNewBannerToServer = createAsyncThunk(
@@ -86,7 +86,7 @@ export const postNewBannerToServer = createAsyncThunk(
       toast.success(response.data.message, TOAST_OPTIONS);
       dispatch(getBannerListFromServer());
     }
-  },
+  }
 );
 
 export const deleteBannerOfServer = createAsyncThunk(
@@ -97,7 +97,7 @@ export const deleteBannerOfServer = createAsyncThunk(
       toast.success(response.data.message, TOAST_OPTIONS);
       dispatch(getBannerListFromServer());
     }
-  },
+  }
 );
 
 // export const editBannerToServer = createAsyncThunk(
@@ -121,7 +121,7 @@ export const getMessageListFromServer = createAsyncThunk(
     if (response.status === 200) {
       return response.data.data;
     }
-  },
+  }
 );
 
 export const deleteMessageOfServer = createAsyncThunk(
@@ -132,7 +132,7 @@ export const deleteMessageOfServer = createAsyncThunk(
       toast.success(response.data.message, TOAST_OPTIONS);
       dispatch(getMessageListFromServer());
     }
-  },
+  }
 );
 
 // -------------------- END MESSAGE --------------------

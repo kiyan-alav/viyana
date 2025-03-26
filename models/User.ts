@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from "mongoose";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 require("@/models/Order");
 
 interface IUser extends Document {

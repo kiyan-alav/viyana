@@ -34,14 +34,14 @@ function AdminManageBanners() {
   const [link, setLink] = useState("");
   const [type, setType] = useState<Selection>(new Set([]));
   const [bannerImgFile, setBannerImgFile] = useState<string | File | null>(
-    null,
+    null
   );
   const [bannerImgDisplay, setBannerImgDisplay] = useState<
     string | File | null
   >(null);
 
   const onFileSelectCategoryImage = (
-    event: React.ChangeEvent<HTMLInputElement>,
+    event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -93,7 +93,8 @@ function AdminManageBanners() {
               .map((banner) => (
                 <AdminBannerItem key={banner._id} {...banner} />
               ))}
-            {bannerList.filter((banner) => banner.type === "SQUARE").length === 0 && (
+            {bannerList.filter((banner) => banner.type === "SQUARE").length ===
+              0 && (
               <h2 className="text-sm font-semibold mx-auto">
                 چیزی برای نمایش وجود ندارد
               </h2>
@@ -110,7 +111,8 @@ function AdminManageBanners() {
               .map((banner) => (
                 <AdminBannerItem key={banner._id} {...banner} />
               ))}
-            {bannerList.filter((banner) => banner.type === "RECTANGLE").length === 0 && (
+            {bannerList.filter((banner) => banner.type === "RECTANGLE")
+              .length === 0 && (
               <h2 className="text-sm font-semibold mx-auto">
                 چیزی برای نمایش وجود ندارد
               </h2>

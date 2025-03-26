@@ -4,7 +4,7 @@ import * as fs from "fs";
 import { writeFile } from "fs/promises";
 import Category from "@/models/Category";
 
-export async function POST(req) {
+export async function POST(req: Request) {
   try {
     await connectToDB();
     const formData = await req.formData();
@@ -14,7 +14,7 @@ export async function POST(req) {
     if (!image || !name) {
       return Response.json(
         { message: "عدم دریافت کامل اطلاعات" },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -38,7 +38,7 @@ export async function POST(req) {
 
     return Response.json(
       { message: "دسته بندی جدید با موفقیت اضافه شد" },
-      { status: 201 },
+      { status: 201 }
     );
   } catch (e) {
     return Response.json({ message: e }, { status: 500 });

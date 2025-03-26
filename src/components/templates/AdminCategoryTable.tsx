@@ -21,7 +21,6 @@ import { useDisclosure } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
 import { Input } from "@heroui/input";
-import TestCategory from "@/public/images/shop-logo-8.jpg";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { toast } from "react-toastify";
 import { TOAST_OPTIONS } from "@/utils/Toast";
@@ -31,23 +30,11 @@ import {
   getCategoryListFromServer,
   postNewCategoryToServer,
 } from "@/redux/slice/AdminSlice";
-import category from "@/models/Category";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
   { label: "نام دسته بندی", key: "category" },
   { label: "", key: "action" },
-];
-
-const rows = [
-  {
-    index: 1,
-    category: "دسته بندی 1",
-  },
-  {
-    index: 2,
-    category: "دسته بندی 2",
-  },
 ];
 
 function AdminCategoryTable() {
@@ -57,7 +44,7 @@ function AdminCategoryTable() {
 
   const [name, setName] = useState("");
   const [categoryImgFile, setCategoryImgFile] = useState<string | File | null>(
-    null,
+    null
   );
   const [categoryImgDisplay, setCategoryImgDisplay] = useState<
     string | File | null
@@ -66,7 +53,7 @@ function AdminCategoryTable() {
   const [categoryId, setCategoryId] = useState("");
 
   const onFileSelectCategoryImage = (
-    event: React.ChangeEvent<HTMLInputElement>,
+    event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -115,7 +102,7 @@ function AdminCategoryTable() {
           editCategoryToServer({
             id,
             data: formData,
-          }),
+          })
         );
       }
     });

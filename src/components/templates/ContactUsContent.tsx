@@ -4,7 +4,7 @@ import { Form } from "@heroui/form";
 import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
 import { Icon } from "@iconify/react";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { useAppDispatch } from "@/redux/hooks";
 import { sendMessageToServer } from "@/redux/slice/MianSlice";
 
@@ -12,7 +12,7 @@ const ContactUsMap = dynamic(
   () => import("@/components/modules/ContactUsMap"),
   {
     ssr: false,
-  },
+  }
 );
 
 export default function ContactUsContent() {
@@ -23,10 +23,10 @@ export default function ContactUsContent() {
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
 
-  const sendMessageHandler = async function (e) {
+  const sendMessageHandler = async function (e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const res = await dispatch(
-      sendMessageToServer({ sender, email, title, text }),
+      sendMessageToServer({ sender, email, title, text })
     ).unwrap();
 
     if (res === 201) {

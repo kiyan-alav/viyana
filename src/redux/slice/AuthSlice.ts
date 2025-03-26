@@ -19,7 +19,7 @@ export const loginUserToServer = createAsyncThunk(
       toast.success("با موفقیت وارد شدید", TOAST_OPTIONS);
       return response.status;
     }
-  },
+  }
 );
 
 export const logoutUserToServer = createAsyncThunk(
@@ -30,7 +30,7 @@ export const logoutUserToServer = createAsyncThunk(
       toast.success("با موفقیت خارج شدید", TOAST_OPTIONS);
       return response.status;
     }
-  },
+  }
 );
 
 export const getMeFromServer = createAsyncThunk(
@@ -40,7 +40,7 @@ export const getMeFromServer = createAsyncThunk(
     if (response.status === 200) {
       return response.data.data;
     }
-  },
+  }
 );
 
 export const getRefreshTokenFromServer = createAsyncThunk(
@@ -50,7 +50,7 @@ export const getRefreshTokenFromServer = createAsyncThunk(
     if (response.status === 201) {
       return response;
     }
-  },
+  }
 );
 
 export const registerNewUserToServer = createAsyncThunk(
@@ -61,7 +61,7 @@ export const registerNewUserToServer = createAsyncThunk(
       toast.success("ثبت نام با موفقیت انجام شد", TOAST_OPTIONS);
       return response.status;
     }
-  },
+  }
 );
 
 interface InitialState {

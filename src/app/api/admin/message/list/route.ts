@@ -7,7 +7,7 @@ export async function GET() {
     const messagesList = await Message.find().select("-__v -updatedAt");
 
     return Response.json({ data: messagesList }, { status: 200 });
-  } catch (e: any) {
+  } catch (e: unknown) {
     return Response.json({ message: e }, { status: 500 });
   }
 }
