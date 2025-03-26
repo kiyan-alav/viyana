@@ -74,6 +74,15 @@ export async function PATCH(
     const updatedData: { image?: string; name?: string } = {};
 
     if (image) {
+      if (category.image) {
+        const imagePath = path.join(process.cwd(), "public", category.image);
+        try {
+          await unlink(imagePath);
+        } catch (err) {
+          console.error("خطا در حذف فایل:", err);
+        }
+      }
+
       const bytes = await image.arrayBuffer();
       const buffer = Buffer.from(bytes);
 
