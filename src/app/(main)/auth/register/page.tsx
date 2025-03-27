@@ -9,8 +9,8 @@ import { MAIN_PATH } from "@/routes/path";
 import { useRouter } from "next/navigation";
 
 function SignUp() {
-  const router = useRouter();
   const dispatch = useAppDispatch();
+  const router = useRouter();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");

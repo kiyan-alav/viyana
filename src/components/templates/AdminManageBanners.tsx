@@ -27,8 +27,8 @@ const imageTypes = [
 ];
 
 function AdminManageBanners() {
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const dispatch = useAppDispatch();
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { bannerList } = useAppSelector((state) => state.admin);
 
   const [link, setLink] = useState("");

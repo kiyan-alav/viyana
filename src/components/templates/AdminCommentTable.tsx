@@ -93,7 +93,7 @@ function AdminCommentTable() {
             <TableColumn key={column.key}>{column.label}</TableColumn>
           ))}
         </TableHeader>
-        <TableBody>
+        <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
           {rows.map((row) => (
             <TableRow key={row.index}>
               <TableCell>{row.index}</TableCell>

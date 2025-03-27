@@ -9,8 +9,8 @@ import { useRouter } from "next/navigation";
 import { MAIN_PATH } from "@/routes/path";
 
 function LoginWithEmail() {
-  const router = useRouter();
   const dispatch = useAppDispatch();
+  const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

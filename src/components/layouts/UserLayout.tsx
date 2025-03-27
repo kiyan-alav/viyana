@@ -14,8 +14,8 @@ export default function UserLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = usePathname();
   const dispatch = useAppDispatch();
+  const pathname = usePathname();
   const router = useRouter();
 
   return (

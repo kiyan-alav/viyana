@@ -12,7 +12,9 @@ import {
   TableHeader,
   TableRow,
 } from "@heroui/table";
-import TestCategory from "@/public/images/shop-logo-8.jpg";
+import {useAppDispatch, useAppSelector} from "@/redux/hooks";
+import {useEffect} from "react";
+import {deleteProductOfServer, getProductListFromServer} from "@/redux/slice/AdminSlice";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -22,22 +24,11 @@ const tableColumns = [
   { label: "", key: "action" },
 ];
 
-const rows = [
-  {
-    index: 1,
-    product: "محصول 1",
-    category: "دسته بندی 1",
-    count: 10,
-  },
-  {
-    index: 2,
-    product: "محصول 2",
-    category: "دسته بندی 2",
-    count: 20,
-  },
-];
 
 function AdminProductTable() {
+  const dispatch = useAppDispatch()
+  const {productList} = useAppSelector(state => state.admin)
+
   const deleteProductHandler = function (id: string) {
     Swal.fire({
       title: "آیا میخواهید محصول مورد نظر را از لیست حذف کنید؟",
@@ -51,10 +42,14 @@ function AdminProductTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        // call api
+        dispatch(deleteProductOfServer(id))
       }
     });
   };
+
+  useEffect(() => {
+    dispatch(getProductListFromServer())
+  }, [dispatch]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -78,28 +73,29 @@ function AdminProductTable() {
             <TableColumn key={column.key}>{column.label}</TableColumn>
           ))}
         </TableHeader>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.index}>
-              <TableCell>{row.index}</TableCell>
+        <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
+          {productList.map((product, index) => (
+            <TableRow key={product._id}>
+              <TableCell>{index + 1}</TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full overflow-hidden">
+                  <div className="w-10 h-10 rounded-full overflow-hidden relative">
                     <Image
-                      src={TestCategory}
+                      src={product.productImages[0]}
                       alt="logo"
-                      className="w-full h-full"
+                      fill
+                      className="overflow-hidden"
                     />
                   </div>
-                  <span>{row.product}</span>
+                  <span>{product.title}</span>
                 </div>
               </TableCell>
-              <TableCell>{row.category}</TableCell>
-              <TableCell>{row.count}</TableCell>
+              <TableCell>{product.category.name}</TableCell>
+              <TableCell>{product.stock}</TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
                   <Link
-                    href={ADMIN_PANEL_PATH.editProduct("1")}
+                    href={ADMIN_PANEL_PATH.editProduct(product._id)}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-blue-600"
                   >
                     <Icon
@@ -109,7 +105,7 @@ function AdminProductTable() {
                     />
                   </Link>
                   <button
-                    onClick={() => deleteProductHandler("11")}
+                    onClick={() => deleteProductHandler(product._id)}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-red-600"
                   >
                     <Icon icon="mdi:trash" width="24" height="24" />

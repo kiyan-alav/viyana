@@ -14,4 +14,5 @@ export const MESSAGE = "/api/message";
 export const ADMIN_MESSAGE = "/api/admin/message";
 export const ADMIN_BANNER = "/api/admin/banner";
 export const ADMIN_CATEGORY = "/api/admin/category";
+export const ADMIN_PRODUCT = "/api/admin/product";
 // =========== END ADMIN ENDPOINT ===========

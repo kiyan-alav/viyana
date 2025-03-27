@@ -24,3 +24,19 @@ export interface CategoryList {
   image: string;
   name: string;
 }
+
+export interface ProductList {
+  _id: string;
+  title: string;
+  price: number;
+  category: {
+    name: string,
+    _id: string
+  };
+  stock: number;
+  discount: number;
+  specifications: string;
+  details: string;
+  productImages: string[];
+  createdAt: string;
+}

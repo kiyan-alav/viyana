@@ -38,8 +38,8 @@ const tableColumns = [
 ];
 
 function AdminCategoryTable() {
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const dispatch = useAppDispatch();
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { categoryList } = useAppSelector((state) => state.admin);
 
   const [name, setName] = useState("");
@@ -152,7 +152,7 @@ function AdminCategoryTable() {
             <TableColumn key={column.key}>{column.label}</TableColumn>
           ))}
         </TableHeader>
-        <TableBody emptyContent={"چیزی برای نمایش وجود ندارد"}>
+        <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
           {categoryList.map((category, index) => (
             <TableRow key={category._id}>
               <TableCell>{index + 1}</TableCell>

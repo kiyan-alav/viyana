@@ -2,21 +2,37 @@
 import { useState } from "react";
 import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
-import { Select, SelectItem } from "@heroui/react";
+import {Select, Selection, SelectItem} from "@heroui/react";
+import {useInfiniteScroll} from "@heroui/use-infinite-scroll";
 import { Icon } from "@iconify/react";
 import { toast } from "react-toastify";
 import { TOAST_OPTIONS } from "@/utils/Toast";
-
-const categories = [
-  { key: "1", label: "دسته بندی 1" },
-  { key: "2", label: "دسته بندی 2" },
-  { key: "3", label: "دسته بندی 3" },
-  { key: "4", label: "دسته بمدی 4" },
-];
+import {useCategoryList} from "@/hooks/useCategoryList";
+import {useAppDispatch} from "@/redux/hooks";
+import {postNewCProductToServer} from "@/redux/slice/AdminSlice";
 
 function NewProduct() {
+  const dispatch = useAppDispatch()
+
+  const [title, setTitle] = useState("")
+  const [price, setPrice] = useState(0)
+  const [discount, setDiscount] = useState(0)
+  const [category, setCategory] = useState<Selection>(new Set([]))
+  const [stock, setStock] = useState(0)
+  const [specification, setSpecification] = useState("")
+  const [details, setDetails] = useState("")
   const [productImgFiles, setProductImgFiles] = useState<File[]>([]);
   const [productImgDisplays, setProductImgDisplays] = useState<string[]>([]);
+
+  const [isOpen, setIsOpen] = useState(false);
+
+  const {categoryList, isLoading, onLoadMore} = useCategoryList({fetchDelay: 1500});
+  const [, scrollerRef] = useInfiniteScroll({
+    isEnabled: isOpen,
+    shouldUseLoader: true,
+    onLoadMore,
+  });
+
 
   const onFileSelectProductImage = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -62,6 +78,24 @@ function NewProduct() {
     setProductImgDisplays((prev) => prev.filter((_, i) => i !== index));
   };
 
+  const addNewProductHandler = async function(){
+    const formData = new FormData()
+
+    formData.append("title", title)
+    formData.append("price", price.toString())
+    formData.append("categoryId", Object.values(category)[0])
+    formData.append("stock", stock.toString())
+    formData.append("discount", discount.toString())
+    formData.append("specifications", specification)
+    formData.append("details", details)
+
+    productImgFiles.forEach((file) => {
+      formData.append("productImages", file);
+    });
+
+    dispatch(postNewCProductToServer(formData))
+  }
+
   return (
     <>
       <h2 className="text-lg md:text-xl xl:text-2xl font-bold text-palette-50">
@@ -79,6 +113,8 @@ function NewProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={title}
+            onValueChange={setTitle}
           />
           <Input
             isRequired
@@ -90,6 +126,8 @@ function NewProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={String(price)}
+            onChange={e => setPrice(+e.target.value)}
           />
           <Input
             label="تخفیف"
@@ -100,6 +138,8 @@ function NewProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={String(discount)}
+            onChange={e => setDiscount(+e.target.value)}
           />
           <Select
             isRequired
@@ -110,10 +150,18 @@ function NewProduct() {
               trigger:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            isLoading={isLoading}
+            items={categoryList}
+            scrollRef={scrollerRef}
+            onOpenChange={setIsOpen}
+            selectedKey={category}
+            onSelectionChange={setCategory}
           >
-            {categories.map((category) => (
-              <SelectItem key={category.key}>{category.label}</SelectItem>
-            ))}
+            {(item) => (
+                <SelectItem key={item._id} className="capitalize">
+                  {item.name}
+                </SelectItem>
+            )}
           </Select>
           <Input
             isRequired
@@ -125,6 +173,8 @@ function NewProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={String(stock)}
+            onChange={e => setStock(+e.target.value)}
           />
         </div>
         <div className="grid grid-cols-2 gap-4">
@@ -137,6 +187,8 @@ function NewProduct() {
             isRequired
             label="مشخصات"
             labelPlacement="outside"
+            value={specification}
+            onValueChange={setSpecification}
           />
           <Textarea
             className="col-span-1 font-semibold h-full"
@@ -146,6 +198,8 @@ function NewProduct() {
             }}
             label="توضیحات تکمیلی"
             labelPlacement="outside"
+            value={details}
+            onValueChange={setDetails}
           />
         </div>
         <div className="grid grid-cols-2 gap-8">
@@ -203,6 +257,7 @@ function NewProduct() {
         <Button
           variant="solid"
           className="bg-blue-600 text-white w-1/4 py-4 px-8 font-bold"
+          onPress={addNewProductHandler}
         >
           افزودن
         </Button>

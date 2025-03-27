@@ -38,8 +38,8 @@ const tableColumns = [
 moment.loadPersian({ usePersianDigits: false });
 
 function AdminMessagesTable() {
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const dispatch = useAppDispatch();
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { messageList } = useAppSelector((state) => state.admin);
 
   const [messageBody, setMessageBody] = useState("");
@@ -81,7 +81,7 @@ function AdminMessagesTable() {
             <TableColumn key={column.key}>{column.label}</TableColumn>
           ))}
         </TableHeader>
-        <TableBody emptyContent={"چیزی برای نمایش وجود ندارد"}>
+        <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
           {messageList.map((message, idx) => (
             <TableRow key={message._id}>
               <TableCell>{idx + 1}</TableCell>

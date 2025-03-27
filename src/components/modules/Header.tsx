@@ -24,6 +24,7 @@ interface IHeaderProps {
 }
 
 function Header({ isTokenExist }: IHeaderProps) {
+  const dispatch = useAppDispatch();
   const {
     isOpen: isOpenSidebar,
     onOpen: onOpenSidebar,
@@ -36,7 +37,6 @@ function Header({ isTokenExist }: IHeaderProps) {
   } = useDisclosure();
 
   const { userInfo } = useAppSelector((state) => state.auth);
-  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (isTokenExist) {
