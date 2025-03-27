@@ -138,3 +138,21 @@ export async function PATCH(
     return Response.json({ message: e }, { status: 500 });
   }
 }
+
+export async function GET(_: Request, { params }: { params: { id: string } }) {
+  try {
+    await connectToDB();
+    const { id } = await params;
+
+    if (!id || !isValidObjectId(id)) {
+      return Response.json({ message: "شناسه معتبر نیست!" }, { status: 400 });
+    }
+    const foundedProduct = await Product.findById(id)
+      .populate("category", "name _id")
+      .select("-__v");
+
+    return Response.json({ data: foundedProduct }, { status: 200 });
+  } catch (e) {
+    return Response.json({ message: e }, { status: 500 });
+  }
+}

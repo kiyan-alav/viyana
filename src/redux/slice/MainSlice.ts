@@ -14,7 +14,7 @@ export const sendMessageToServer = createAsyncThunk(
   }
 );
 
-const slice = createSlice({
+const mainSlice = createSlice({
   name: "main",
   initialState: {},
   reducers: {},
@@ -22,4 +22,4 @@ const slice = createSlice({
   extraReducers: (builder) => {},
 });
 
-export default slice.reducer;
+export default mainSlice.reducer;

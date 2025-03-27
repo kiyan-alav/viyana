@@ -12,9 +12,12 @@ import {
   TableHeader,
   TableRow,
 } from "@heroui/table";
-import {useAppDispatch, useAppSelector} from "@/redux/hooks";
-import {useEffect} from "react";
-import {deleteProductOfServer, getProductListFromServer} from "@/redux/slice/AdminSlice";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { useEffect } from "react";
+import {
+  deleteProductOfServer,
+  getProductListFromServer,
+} from "@/redux/slice/AdminSlice";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -24,10 +27,9 @@ const tableColumns = [
   { label: "", key: "action" },
 ];
 
-
 function AdminProductTable() {
-  const dispatch = useAppDispatch()
-  const {productList} = useAppSelector(state => state.admin)
+  const dispatch = useAppDispatch();
+  const { productList } = useAppSelector((state) => state.admin);
 
   const deleteProductHandler = function (id: string) {
     Swal.fire({
@@ -42,13 +44,13 @@ function AdminProductTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        dispatch(deleteProductOfServer(id))
+        dispatch(deleteProductOfServer(id));
       }
     });
   };
 
   useEffect(() => {
-    dispatch(getProductListFromServer())
+    dispatch(getProductListFromServer());
   }, [dispatch]);
 
   return (

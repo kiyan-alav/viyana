@@ -72,7 +72,7 @@ const initialState: InitialState = {
   userInfo: undefined,
 };
 
-const slice = createSlice({
+const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {},
@@ -88,4 +88,4 @@ const slice = createSlice({
   },
 });
 
-export default slice.reducer;
+export default authSlice.reducer;

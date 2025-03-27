@@ -1,6 +1,6 @@
 import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
 import authReducer from "@/redux/slice/AuthSlice";
-import mainReducer from "@/redux/slice/MianSlice";
+import mainReducer from "@/redux/slice/MainSlice";
 import adminReducer from "@/redux/slice/AdminSlice";
 
 const store = configureStore({

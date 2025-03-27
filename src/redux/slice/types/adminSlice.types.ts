@@ -30,8 +30,8 @@ export interface ProductList {
   title: string;
   price: number;
   category: {
-    name: string,
-    _id: string
+    name: string;
+    _id: string;
   };
   stock: number;
   discount: number;

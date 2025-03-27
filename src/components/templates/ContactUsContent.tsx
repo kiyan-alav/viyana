@@ -6,7 +6,7 @@ import { Button } from "@heroui/button";
 import { Icon } from "@iconify/react";
 import { FormEvent, useState } from "react";
 import { useAppDispatch } from "@/redux/hooks";
-import { sendMessageToServer } from "@/redux/slice/MianSlice";
+import { sendMessageToServer } from "@/redux/slice/MainSlice";
 
 const ContactUsMap = dynamic(
   () => import("@/components/modules/ContactUsMap"),

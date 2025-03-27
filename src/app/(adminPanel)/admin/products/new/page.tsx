@@ -2,37 +2,36 @@
 import { useState } from "react";
 import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
-import {Select, Selection, SelectItem} from "@heroui/react";
-import {useInfiniteScroll} from "@heroui/use-infinite-scroll";
+import { Select, Selection, SelectItem } from "@heroui/react";
+import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
 import { Icon } from "@iconify/react";
 import { toast } from "react-toastify";
 import { TOAST_OPTIONS } from "@/utils/Toast";
-import {useCategoryList} from "@/hooks/useCategoryList";
-import {useAppDispatch} from "@/redux/hooks";
-import {postNewCProductToServer} from "@/redux/slice/AdminSlice";
+import { useCategoryList } from "@/hooks/useCategoryList";
+import { useAppDispatch } from "@/redux/hooks";
+import { postNewCProductToServer } from "@/redux/slice/AdminSlice";
+import Image from "next/image";
 
 function NewProduct() {
-  const dispatch = useAppDispatch()
+  const dispatch = useAppDispatch();
 
-  const [title, setTitle] = useState("")
-  const [price, setPrice] = useState(0)
-  const [discount, setDiscount] = useState(0)
-  const [category, setCategory] = useState<Selection>(new Set([]))
-  const [stock, setStock] = useState(0)
-  const [specification, setSpecification] = useState("")
-  const [details, setDetails] = useState("")
+  const [title, setTitle] = useState("");
+  const [price, setPrice] = useState(0);
+  const [discount, setDiscount] = useState(0);
+  const [category, setCategory] = useState<Selection>(new Set([]));
+  const [stock, setStock] = useState(0);
+  const [specification, setSpecification] = useState("");
+  const [details, setDetails] = useState("");
   const [productImgFiles, setProductImgFiles] = useState<File[]>([]);
   const [productImgDisplays, setProductImgDisplays] = useState<string[]>([]);
 
   const [isOpen, setIsOpen] = useState(false);
 
-  const {categoryList, isLoading, onLoadMore} = useCategoryList({fetchDelay: 1500});
+  const { categoryList, isLoading } = useCategoryList();
   const [, scrollerRef] = useInfiniteScroll({
     isEnabled: isOpen,
     shouldUseLoader: true,
-    onLoadMore,
   });
-
 
   const onFileSelectProductImage = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -46,7 +45,7 @@ function NewProduct() {
       };
       reader.readAsDataURL(file);
     } else {
-      toast.error("مجاز بع آپلود بیش از 3 عکس نمی باشید", TOAST_OPTIONS);
+      toast.error("مجاز به آپلود بیش از 3 عکس نمی باشید", TOAST_OPTIONS);
     }
   };
 
@@ -78,23 +77,23 @@ function NewProduct() {
     setProductImgDisplays((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const addNewProductHandler = async function(){
-    const formData = new FormData()
+  const addNewProductHandler = async function () {
+    const formData = new FormData();
 
-    formData.append("title", title)
-    formData.append("price", price.toString())
-    formData.append("categoryId", Object.values(category)[0])
-    formData.append("stock", stock.toString())
-    formData.append("discount", discount.toString())
-    formData.append("specifications", specification)
-    formData.append("details", details)
+    formData.append("title", title);
+    formData.append("price", price.toString());
+    formData.append("categoryId", Object.values(category)[0]);
+    formData.append("stock", stock.toString());
+    formData.append("discount", discount.toString());
+    formData.append("specifications", specification);
+    formData.append("details", details);
 
     productImgFiles.forEach((file) => {
       formData.append("productImages", file);
     });
 
-    dispatch(postNewCProductToServer(formData))
-  }
+    dispatch(postNewCProductToServer(formData));
+  };
 
   return (
     <>
@@ -127,7 +126,7 @@ function NewProduct() {
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
             value={String(price)}
-            onChange={e => setPrice(+e.target.value)}
+            onChange={(e) => setPrice(+e.target.value)}
           />
           <Input
             label="تخفیف"
@@ -139,7 +138,7 @@ function NewProduct() {
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
             value={String(discount)}
-            onChange={e => setDiscount(+e.target.value)}
+            onChange={(e) => setDiscount(+e.target.value)}
           />
           <Select
             isRequired
@@ -154,13 +153,13 @@ function NewProduct() {
             items={categoryList}
             scrollRef={scrollerRef}
             onOpenChange={setIsOpen}
-            selectedKey={category}
+            selectedKeys={category}
             onSelectionChange={setCategory}
           >
             {(item) => (
-                <SelectItem key={item._id} className="capitalize">
-                  {item.name}
-                </SelectItem>
+              <SelectItem key={item._id} className="capitalize">
+                {item.name}
+              </SelectItem>
             )}
           </Select>
           <Input
@@ -174,7 +173,7 @@ function NewProduct() {
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
             value={String(stock)}
-            onChange={e => setStock(+e.target.value)}
+            onChange={(e) => setStock(+e.target.value)}
           />
         </div>
         <div className="grid grid-cols-2 gap-4">
@@ -227,10 +226,10 @@ function NewProduct() {
                 key={index}
                 className="relative border border-solid rounded-lg w-36 h-24"
               >
-                <img
-                  src={img}
+                <Image
+                  src={img as string}
                   alt={`category-${index}`}
-                  className="w-full h-full"
+                  fill
                 />
                 <button
                   onClick={() => removeImage(index)}

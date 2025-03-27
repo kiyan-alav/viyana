@@ -239,12 +239,14 @@ function AdminCategoryTable() {
                       </span>
                     </label>
                   )}
+                  
                   {categoryImgFile && (
-                    <div className="border border-solid rounded-lg w-36 h-24">
-                      <img
+                    <div className="border border-solid rounded-lg w-36 h-24 relative">
+                      <Image
                         src={categoryImgDisplay as string}
-                        alt="cateogory"
-                        className="w-full h-full"
+                        alt="category"
+                        fill
+                        className="rounded-lg"
                       />
                     </div>
                   )}

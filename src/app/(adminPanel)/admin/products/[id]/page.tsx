@@ -1,22 +1,43 @@
 "use client";
 import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
-import { Select, SelectItem } from "@heroui/react";
-import React, { useState } from "react";
+import { Select, Selection, SelectItem } from "@heroui/react";
+import React, { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { toast } from "react-toastify";
 import { TOAST_OPTIONS } from "@/utils/Toast";
+import Image from "next/image";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import {
+  editProductToServer,
+  getSingleProductFromServer,
+} from "@/redux/slice/AdminSlice";
+import { useCategoryList } from "@/hooks/useCategoryList";
+import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
 
-const categories = [
-  { key: "1", label: "دسته بندی 1" },
-  { key: "2", label: "دسته بندی 2" },
-  { key: "3", label: "دسته بندی 3" },
-  { key: "4", label: "دسته بمدی 4" },
-];
+function EditProduct({ params }: { params: { id: string } }) {
+  const dispatch = useAppDispatch();
+  const { singleProduct } = useAppSelector((state) => state.admin);
 
-function EditProduct() {
-  const [productImgFiles, setProductImgFiles] = useState<File[]>([]);
-  const [productImgDisplays, setProductImgDisplays] = useState<string[]>([]);
+  const [title, setTitle] = useState("");
+  const [price, setPrice] = useState(0);
+  const [discount, setDiscount] = useState(0);
+  const [category, setCategory] = useState<Selection>(new Set([]));
+  const [stock, setStock] = useState(0);
+  const [specification, setSpecification] = useState("");
+  const [details, setDetails] = useState("");
+  const [productImgFiles, setProductImgFiles] = useState<File[] | string[]>([]);
+  const [productImgDisplays, setProductImgDisplays] = useState<
+    File[] | string[]
+  >([]);
+
+  const [isOpen, setIsOpen] = useState(false);
+
+  const { categoryList, isLoading } = useCategoryList();
+  const [, scrollerRef] = useInfiniteScroll({
+    isEnabled: isOpen,
+    shouldUseLoader: true,
+  });
 
   const onFileSelectProductImage = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -25,8 +46,8 @@ function EditProduct() {
     if (file && productImgFiles.length < 3) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setProductImgFiles((prev) => [...prev, file]);
-        setProductImgDisplays((prev) => [...prev, reader.result as string]);
+        setProductImgFiles((prev) => [...prev, file] as File[]);
+        setProductImgDisplays((prev) => [...prev, reader.result] as string[]);
       };
       reader.readAsDataURL(file);
     } else {
@@ -45,12 +66,12 @@ function EditProduct() {
         setProductImgFiles((prev) => {
           const newFiles = [...prev];
           newFiles[index] = file;
-          return newFiles;
+          return newFiles as File[];
         });
         setProductImgDisplays((prev) => {
           const newDisplays = [...prev];
           newDisplays[index] = reader.result as string;
-          return newDisplays;
+          return newDisplays as string[];
         });
       };
       reader.readAsDataURL(file);
@@ -58,9 +79,49 @@ function EditProduct() {
   };
 
   const removeImage = (index: number) => {
-    setProductImgFiles((prev) => prev.filter((_, i) => i !== index));
-    setProductImgDisplays((prev) => prev.filter((_, i) => i !== index));
+    setProductImgFiles((prev) => prev.filter((_, i) => i !== index) as File[]);
+    setProductImgDisplays((prev) => prev.filter((_, i) => i !== index) as string[]);
   };
+
+  const editProductHandler = async function () {
+    const formData = new FormData();
+
+    formData.append("title", title);
+    formData.append("price", price.toString());
+    formData.append("categoryId", Object.values(category)[0]);
+    formData.append("stock", stock.toString());
+    formData.append("discount", discount.toString());
+    formData.append("specifications", specification);
+    formData.append("details", details);
+
+    productImgFiles.forEach((file) => {
+      formData.append("productImages", file);
+    });
+
+    dispatch(
+      editProductToServer({
+        data: formData,
+        id: params.id,
+      })
+    );
+  };
+
+  useEffect(() => {
+    if (singleProduct) {
+      setTitle(singleProduct.title);
+      setPrice(singleProduct.price);
+      setDiscount(singleProduct.discount);
+      setCategory(new Set([singleProduct.category._id]));
+      setStock(singleProduct.stock);
+      setSpecification(singleProduct.specifications);
+      setDetails(singleProduct.details);
+      setProductImgDisplays(singleProduct.productImages);
+    }
+  }, [singleProduct]);
+
+  useEffect(() => {
+    dispatch(getSingleProductFromServer(params.id));
+  }, [dispatch, params.id]);
 
   return (
     <>
@@ -79,6 +140,8 @@ function EditProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={title}
+            onValueChange={setTitle}
           />
           <Input
             isRequired
@@ -90,6 +153,8 @@ function EditProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={String(price)}
+            onChange={(e) => setPrice(+e.target.value)}
           />
           <Input
             label="تخفیف"
@@ -100,6 +165,8 @@ function EditProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={String(discount)}
+            onChange={(e) => setDiscount(+e.target.value)}
           />
           <Select
             isRequired
@@ -110,10 +177,18 @@ function EditProduct() {
               trigger:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            isLoading={isLoading}
+            items={categoryList}
+            scrollRef={scrollerRef}
+            onOpenChange={setIsOpen}
+            selectedKeys={category}
+            onSelectionChange={setCategory}
           >
-            {categories.map((category) => (
-              <SelectItem key={category.key}>{category.label}</SelectItem>
-            ))}
+            {(item) => (
+              <SelectItem key={item._id} className="capitalize">
+                {item.name}
+              </SelectItem>
+            )}
           </Select>
           <Input
             isRequired
@@ -125,6 +200,8 @@ function EditProduct() {
               inputWrapper:
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
+            value={String(stock)}
+            onChange={(e) => setStock(+e.target.value)}
           />
         </div>
         <div className="grid grid-cols-2 gap-4">
@@ -137,6 +214,8 @@ function EditProduct() {
             isRequired
             label="مشخصات"
             labelPlacement="outside"
+            value={specification}
+            onValueChange={setSpecification}
           />
           <Textarea
             className="col-span-1 font-semibold h-full"
@@ -146,6 +225,8 @@ function EditProduct() {
             }}
             label="توضیحات تکمیلی"
             labelPlacement="outside"
+            value={details}
+            onValueChange={setDetails}
           />
         </div>
         <div className="grid grid-cols-2 gap-8">
@@ -173,11 +254,7 @@ function EditProduct() {
                 key={index}
                 className="relative border border-solid rounded-lg w-36 h-24"
               >
-                <img
-                  src={img}
-                  alt={`category-${index}`}
-                  className="w-full h-full"
-                />
+                <Image src={img as string} alt={`category-${index}`} fill />
                 <button
                   onClick={() => removeImage(index)}
                   className="absolute top-1 right-1 bg-red-500 text-white text-xs p-1 rounded-full w-5 h-5"
@@ -203,6 +280,7 @@ function EditProduct() {
         <Button
           variant="solid"
           className="bg-blue-600 text-white w-1/4 py-4 px-8 font-bold"
+          onPress={editProductHandler}
         >
           ویرایش
         </Button>

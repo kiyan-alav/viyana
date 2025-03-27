@@ -2,7 +2,8 @@ import axiosInstance from "@/utils/axios";
 import {
   ADMIN_BANNER,
   ADMIN_CATEGORY,
-  ADMIN_MESSAGE, ADMIN_PRODUCT,
+  ADMIN_MESSAGE,
+  ADMIN_PRODUCT,
 } from "@/services/endPoints";
 
 export const getMessageList = async function () {
@@ -19,4 +20,8 @@ export const getCategoryList = async function () {
 
 export const getProductList = async function () {
   return await axiosInstance.get(`${ADMIN_PRODUCT}/list`);
+};
+
+export const getSingleProduct = async function (id: string) {
+  return await axiosInstance.get(`${ADMIN_PRODUCT}/${id}`);
 };

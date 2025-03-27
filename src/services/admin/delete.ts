@@ -2,7 +2,8 @@ import axiosInstance from "@/utils/axios";
 import {
   ADMIN_BANNER,
   ADMIN_CATEGORY,
-  ADMIN_MESSAGE, ADMIN_PRODUCT,
+  ADMIN_MESSAGE,
+  ADMIN_PRODUCT,
 } from "@/services/endPoints";
 
 export const deleteMessage = async function (id: string) {

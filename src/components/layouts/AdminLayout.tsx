@@ -2,17 +2,22 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ADMIN_PANEL_PATH } from "@/routes/path";
+import { usePathname, useRouter } from "next/navigation";
+import { ADMIN_PANEL_PATH, MAIN_PATH } from "@/routes/path";
 import { Icon } from "@iconify/react";
 import AdminHeader from "@/components/modules/AdminHeader";
 import logo from "@/public/images/logo.png";
+import { useAppDispatch } from "@/redux/hooks";
+import { logoutUserToServer } from "@/redux/slice/AuthSlice";
 
 function AdminLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+
   const [isOpenSidebar, setIsOpenSidebar] = useState(true);
   const pathname = usePathname();
 
@@ -118,7 +123,15 @@ function AdminLayout({
                 <Icon icon="flowbite:messages-solid" width="24" height="24" />
                 پیام ها
               </Link>
-              <button className="flex items-center gap-4 px-1.5 py-1 rounded-lg text-lg font-semibold text-blue-600">
+              <button
+                className="flex items-center gap-4 px-1.5 py-1 rounded-lg text-lg font-semibold text-blue-600"
+                onClick={async () => {
+                  const status = await dispatch(logoutUserToServer()).unwrap();
+                  if (status === 200) {
+                    router.replace(MAIN_PATH.authEmail);
+                  }
+                }}
+              >
                 <Icon icon="ion:exit" width="24" height="24" />
                 خروج
               </button>
