@@ -2,6 +2,7 @@ import connectToDB from "@/configs/db";
 import { cookies } from "next/headers";
 import Message from "@/models/Message";
 import User from "@/models/User";
+import { verifyAccessToken } from "@/utils/auth";
 
 export async function POST(req: Request) {
   try {
@@ -11,14 +12,16 @@ export async function POST(req: Request) {
     const cookieStore = await cookies();
 
     const accessToken = cookieStore.get("accessToken")?.value;
-    const user = await User.findOne({ email });
+    const isValidAccessToken = verifyAccessToken(accessToken as string);
 
-    if (!accessToken) {
+    if (!isValidAccessToken) {
       return Response.json(
         { message: "خطا در عملیات احراز هویت" },
         { status: 400 }
       );
     }
+
+    const user = await User.findOne({ email });
 
     if (!user) {
       return Response.json(

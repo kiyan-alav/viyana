@@ -2,16 +2,18 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import {
   getBannerList,
   getCategoryList,
+  getCommentList,
   getMessageList,
   getProductList,
   getSingleProduct,
 } from "@/services/admin/get";
 import {
-  BannerList,
-  CategoryList,
+  BannerItem,
+  CategoryItem,
+  CommentItem,
   EditFormDataToServerParam,
-  MessageList,
-  ProductList,
+  MessageItem,
+  ProductItem,
 } from "@/redux/slice/types/adminSlice.types";
 import {
   deleteBanner,
@@ -26,7 +28,12 @@ import {
   createNewCategory,
   createNewProduct,
 } from "@/services/admin/post";
-import { editCategory, editProduct } from "@/services/admin/patch";
+import {
+  acceptComment,
+  editCategory,
+  editProduct,
+  rejectComment,
+} from "@/services/admin/patch";
 // import { editBanner } from "@/services/admin/patch";
 
 // -------------------- START PRODUCT --------------------
@@ -131,6 +138,41 @@ export const editCategoryToServer = createAsyncThunk(
 
 // -------------------- END CATEGORY --------------------
 
+// -------------------- START COMMENT --------------------
+export const getCommentListFromServer = createAsyncThunk(
+  "admin/getCommentListFromServer",
+  async () => {
+    const response = await getCommentList();
+    if (response.status === 200) {
+      return response.data.data;
+    }
+  }
+);
+
+export const acceptCommentToServer = createAsyncThunk(
+  "admin/acceptCommentToServer",
+  async (id: string, { dispatch }) => {
+    const response = await acceptComment(id);
+    if (response.status === 200) {
+      toast.success(response.data.message, TOAST_OPTIONS);
+      dispatch(getCommentListFromServer());
+    }
+  }
+);
+
+export const rejectCommentToServer = createAsyncThunk(
+  "admin/rejectCommentToServer",
+  async (id: string, { dispatch }) => {
+    const response = await rejectComment(id);
+    if (response.status === 200) {
+      toast.success(response.data.message, TOAST_OPTIONS);
+      dispatch(getCommentListFromServer());
+    }
+  }
+);
+
+// -------------------- END COMMENT --------------------
+
 // -------------------- START BANNER --------------------
 export const getBannerListFromServer = createAsyncThunk(
   "admin/getBannerListFromServer",
@@ -202,11 +244,12 @@ export const deleteMessageOfServer = createAsyncThunk(
 // -------------------- END MESSAGE --------------------
 
 interface InitialState {
-  messageList: MessageList[];
-  bannerList: BannerList[];
-  categoryList: CategoryList[];
-  productList: ProductList[];
-  singleProduct: ProductList | undefined;
+  messageList: MessageItem[];
+  bannerList: BannerItem[];
+  categoryList: CategoryItem[];
+  productList: ProductItem[];
+  singleProduct: ProductItem | undefined;
+  commentList: CommentItem[];
 }
 
 const initialState: InitialState = {
@@ -215,6 +258,7 @@ const initialState: InitialState = {
   categoryList: [],
   productList: [],
   singleProduct: undefined,
+  commentList: [],
 };
 
 const adminSlice = createSlice({
@@ -238,6 +282,9 @@ const adminSlice = createSlice({
       })
       .addCase(getSingleProductFromServer.fulfilled, (state, action) => {
         state.singleProduct = action.payload;
+      })
+      .addCase(getCommentListFromServer.fulfilled, (state, action) => {
+        state.commentList = action.payload;
       });
   },
 });

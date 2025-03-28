@@ -15,32 +15,32 @@ import {
   ModalBody,
   ModalFooter,
 } from "@heroui/modal";
-import { useDisclosure } from "@heroui/react";
+import { Chip, useDisclosure } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { useEffect, useState } from "react";
+import { acceptCommentToServer, getCommentListFromServer, rejectCommentToServer } from "@/redux/slice/AdminSlice";
+import moment from "moment-jalaali";
+
+moment.loadPersian({ usePersianDigits: false });
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
   { label: "فرستنده", key: "sender" },
+  { label: "محصول", key: "product" },
+  { label: "امتیاز", key: "rate" },
   { label: "تاریخ ارسال", key: "date" },
   { label: "", key: "action" },
 ];
 
-const rows = [
-  {
-    index: 1,
-    sender: "کیان علوی",
-    date: "25 دی 1403",
-  },
-  {
-    index: 2,
-    sender: "کیاوش علوی",
-    date: "25 دی 1403",
-  },
-];
-
 function AdminCommentTable() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
+  const { commentList } = useAppSelector((state) => state.admin);
+  const dispatch = useAppDispatch();
+
+  const [commentBody, setCommentBody] = useState("");
 
   const approveCommentHandler = function (id: string) {
     Swal.fire({
@@ -55,7 +55,7 @@ function AdminCommentTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        // call api
+        dispatch(acceptCommentToServer(id))
       }
     });
   };
@@ -73,10 +73,14 @@ function AdminCommentTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        // call api
+        dispatch(rejectCommentToServer(id))
       }
     });
   };
+
+  useEffect(() => {
+    dispatch(getCommentListFromServer());
+  }, [dispatch]);
 
   return (
     <>
@@ -94,35 +98,72 @@ function AdminCommentTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {rows.map((row) => (
-            <TableRow key={row.index}>
-              <TableCell>{row.index}</TableCell>
-              <TableCell>{row.sender}</TableCell>
-              <TableCell>{row.date}</TableCell>
+          {commentList.map((comment, index) => (
+            <TableRow key={comment._id}>
+              <TableCell>{index + 1}</TableCell>
+              <TableCell>{`${comment.user.firstName} ${comment.user.lastName}`}</TableCell>
+              <TableCell>{`${comment.product.title} ${comment.product.category.name}`}</TableCell>
+              <TableCell>
+                <div className="flex flex-row-reverse justify-center">
+                  {Array.from({ length: 5 }, (_, index) => {
+                    const starIndex = index + 1;
+
+                    return (
+                      <Icon
+                        key={starIndex}
+                        icon="material-symbols:star"
+                        className={`${
+                          starIndex <= comment.rate
+                            ? "text-palette-500"
+                            : "text-palette-600"
+                        }`}
+                        width={20}
+                        height={20}
+                      />
+                    );
+                  })}
+                </div>
+              </TableCell>
+              <TableCell>
+                {moment(comment.createdAt).format("jD jMMMM jYYYY")}
+              </TableCell>
               <TableCell>
                 <div className="flex items-center gap-4">
                   <button
-                    onClick={onOpen}
+                    onClick={() => {
+                      setCommentBody(comment.commentBody);
+                      onOpen();
+                    }}
                     className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-blue-600"
                   >
                     <Icon icon="mdi:eye" width="24" height="24" />
                   </button>
-                  <button
-                    onClick={() => approveCommentHandler("11")}
-                    className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-green-600"
-                  >
-                    <Icon
-                      icon="material-symbols:check-rounded"
-                      width="36"
-                      height="36"
-                    />
-                  </button>
-                  <button
-                    onClick={() => rejectCommentHandler("11")}
-                    className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-red-600"
-                  >
-                    <Icon icon="maki:cross" width="24" height="24" />
-                  </button>
+                  {comment.status === "PENDING" && (
+                    <>
+                      <button
+                        onClick={() => approveCommentHandler(comment._id)}
+                        className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-green-600"
+                      >
+                        <Icon
+                          icon="material-symbols:check-rounded"
+                          width="36"
+                          height="36"
+                        />
+                      </button>
+                      <button
+                        onClick={() => rejectCommentHandler(comment._id)}
+                        className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer font-semibold text-center justify-center border-0 border-transparent text-red-600"
+                      >
+                        <Icon icon="maki:cross" width="24" height="24" />
+                      </button>
+                    </>
+                  )}
+                  {
+                    comment.status === "ACCEPTED" && <Chip color="success">تایید شده</Chip>
+                  }
+                  {
+                    comment.status === "REJECTED" && <Chip color="danger">رد شده</Chip>
+                  }
                 </div>
               </TableCell>
             </TableRow>
@@ -138,8 +179,7 @@ function AdminCommentTable() {
               </ModalHeader>
               <ModalBody className="flex flex-col gap-4">
                 <p className="text-palette-50 text-sm lg:text-base font-medium">
-                  لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                  استفاده از طراحان گرافیک است
+                  {commentBody}
                 </p>
               </ModalBody>
               <ModalFooter>

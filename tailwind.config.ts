@@ -20,7 +20,7 @@ export default {
           500: "#FFD700",
           600: "#808080",
           700: "#F1F1F1",
-        }
+        },
       },
       fontFamily: {
         Dana: ["Dana", "Tahoma", "Arial", "sans-serif"],
