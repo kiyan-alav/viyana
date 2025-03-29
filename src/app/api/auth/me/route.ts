@@ -36,7 +36,7 @@ export async function GET() {
     }
 
     const verifiedUser = await User.findById(tokenPayload.id)
-      .select("email firstName lastName mobile _id mobile")
+      .select("email firstName lastName mobile _id avatar")
       .lean();
 
     if (!verifiedUser) {

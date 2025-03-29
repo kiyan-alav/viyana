@@ -104,7 +104,7 @@ function Header({ isTokenExist }: IHeaderProps) {
             <Link href={USER_PANEL_PATH.detailsAccount} className="block">
               <User
                 avatarProps={{
-                  src: "https://i.pravatar.cc/150?u=a04258114e29026702d",
+                  src: userInfo.avatar,
                 }}
                 name={`${userInfo.firstName} ${userInfo.lastName}`}
                 description={`${userInfo.email.split("@")[0]}`}

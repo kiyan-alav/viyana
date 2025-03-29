@@ -4,4 +4,5 @@ export type UserInfo = {
   lastName: string;
   mobile: string;
   _id: string;
+  avatar: string;
 };

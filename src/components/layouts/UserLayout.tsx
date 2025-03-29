@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useAppDispatch } from "@/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { logoutUserToServer } from "@/redux/slice/AuthSlice";
 import { MAIN_PATH, USER_PANEL_PATH } from "@/routes/path";
 import { Icon } from "@iconify/react";
@@ -15,6 +15,8 @@ export default function UserLayout({
   children: React.ReactNode;
 }>) {
   const dispatch = useAppDispatch();
+  const {userInfo} = useAppSelector(state => state.auth)
+
   const pathname = usePathname();
   const router = useRouter();
 
@@ -28,7 +30,7 @@ export default function UserLayout({
         />
         <div className="absolute left-0 top-0 w-full h-full bg-gradient-to-r from-black/50 to-black/50 flex items-center justify-center">
           <div className="text-xl md:text-2xl lg:text-3xl font-bold text-white">
-            داشبورد کیان علوی
+            داشبورد {`${userInfo?.firstName} ${userInfo?.lastName}`}
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useAppSelector } from "@/redux/hooks";
 import { User } from "@heroui/user";
 import { Icon } from "@iconify/react";
 
@@ -6,6 +7,8 @@ interface AdminHeaderProps {
 }
 
 function AdminHeader({ onOpenSidebar }: AdminHeaderProps) {
+  const { userInfo } = useAppSelector((state) => state.auth);
+
   return (
     <div className="p-8 flex items-center justify-between border-b">
       <button onClick={onOpenSidebar}>
@@ -14,10 +17,10 @@ function AdminHeader({ onOpenSidebar }: AdminHeaderProps) {
       <div className="ltrClass">
         <User
           avatarProps={{
-            src: "https://i.pravatar.cc/150?u=a04258114e29026702d",
+            src: userInfo?.avatar,
           }}
           description="مدیر سایت"
-          name="کیان علوی"
+          name={`${userInfo?.firstName} ${userInfo?.lastName}`}
         />
       </div>
     </div>

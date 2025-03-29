@@ -21,6 +21,6 @@ export const ADMIN_MESSAGE = "/api/admin/message";
 // =========== END ADMIN ENDPOINT ===========
 
 // =========== START MY ACCOUNT ENDPOINT ===========
-export const CHANGE_PASSWORD = "/api/user/password"
-export const DETAILS_ACCOUNT = "/api/user/details-account"
+export const CHANGE_PASSWORD = "/api/user/password";
+export const DETAILS_ACCOUNT = "/api/user/details-account";
 // =========== END MY ACCOUNT ENDPOINT ===========

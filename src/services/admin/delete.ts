@@ -18,7 +18,6 @@ export const deleteBanner = async function (id: string) {
   return await axiosInstance.delete(`${ADMIN_BANNER}/${id}`);
 };
 
-
 export const deleteMessage = async function (id: string) {
   return await axiosInstance.delete(`${ADMIN_MESSAGE}/${id}`);
 };
