@@ -5,8 +5,8 @@ import {
   ADMIN_PRODUCT,
 } from "@/services/endPoints";
 
-export const createNewBanner = async function (data: FormData) {
-  return await axiosInstance.post(`${ADMIN_BANNER}/new`, data, {
+export const createNewProduct = async function (data: FormData) {
+  return await axiosInstance.post(`${ADMIN_PRODUCT}/new`, data, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
@@ -21,8 +21,8 @@ export const createNewCategory = async function (data: FormData) {
   });
 };
 
-export const createNewProduct = async function (data: FormData) {
-  return await axiosInstance.post(`${ADMIN_PRODUCT}/new`, data, {
+export const createNewBanner = async function (data: FormData) {
+  return await axiosInstance.post(`${ADMIN_BANNER}/new`, data, {
     headers: {
       "Content-Type": "multipart/form-data",
     },

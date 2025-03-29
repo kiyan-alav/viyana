@@ -12,9 +12,14 @@ export const COMMENT = "/api/comment";
 // =========== END MAIN ENDPOINT ===========
 
 // =========== START ADMIN ENDPOINT ===========
-export const ADMIN_MESSAGE = "/api/admin/message";
-export const ADMIN_BANNER = "/api/admin/banner";
-export const ADMIN_CATEGORY = "/api/admin/category";
+export const ADMIN_DASHBOARD = "/api/admin/dashboard";
 export const ADMIN_PRODUCT = "/api/admin/product";
+export const ADMIN_CATEGORY = "/api/admin/category";
 export const ADMIN_COMMENT = "/api/admin/comment";
+export const ADMIN_BANNER = "/api/admin/banner";
+export const ADMIN_MESSAGE = "/api/admin/message";
 // =========== END ADMIN ENDPOINT ===========
+
+// =========== START MY ACCOUNT ENDPOINT ===========
+export const CHANGE_PASSWORD = "/api/user/password"
+// =========== END MY ACCOUNT ENDPOINT ===========
