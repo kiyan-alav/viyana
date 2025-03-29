@@ -2,7 +2,7 @@
 import {Form} from "@heroui/form";
 import {Input} from "@heroui/input";
 import {Button} from "@heroui/button";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {Icon} from "@iconify/react";
 import Image from "next/image";
 import Swal from "sweetalert2";
@@ -67,6 +67,16 @@ function DetailsAccount() {
             }
         });
     }
+
+    useEffect(() => {
+        if(userInfo){
+            setFirstName(userInfo.firstName)
+            setLastName(userInfo.lastName)
+            setMobile(userInfo.mobile)
+            setEmail(userInfo.email)
+            setProfileImgDisplay(userInfo.avatar)
+        }
+    }, [userInfo]);
 
     return (
         <div className="flex flex-col gap-4">
