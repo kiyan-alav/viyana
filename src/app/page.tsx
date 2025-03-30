@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <MainLayout>
         <MainContent />
-        <ProductSection title="پرفروش ترین ها" link={MAIN_PATH.products} />
+        <ProductSection title="محصولات تخفیف دار" link={MAIN_PATH.products} />
         <div className="mb-12 lg:mb-14 xl:mb-16 pb-0.5 lg:pb-1 xl:pb-0">
           <a
             className="h-full group flex justify-center overflow-hidden"
