@@ -1,30 +1,44 @@
 import MainLayout from "@/components/layouts/MainLayout";
 import MainContent from "@/components/templates/MainBanner";
 import ProductSection from "@/components/templates/ProductSection";
-import Image from "next/image";
-import TestBanner from "@/public/images/banner-1.jpg";
 import Services from "@/components/templates/Services";
 import { MAIN_PATH } from "@/routes/path";
+import AdsBanner from "@/components/templates/AdsBanner";
 
-export default function Home() {
+export default async function Home() {
+  let initialData = null;
+
+  try {
+    const response = await fetch(`${process.env.SERVER_API_URL}/api/initial`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch: ${response.statusText}`);
+    }
+
+    initialData = await response.json();
+  } catch (error) {
+    console.error("Error fetching data:", error);
+  }
+
   return (
     <>
       <MainLayout>
         <MainContent />
-        <ProductSection title="محصولات تخفیف دار" link={MAIN_PATH.products} />
-        <div className="mb-12 lg:mb-14 xl:mb-16 pb-0.5 lg:pb-1 xl:pb-0">
-          <a
-            className="h-full group flex justify-center overflow-hidden"
-            href=""
-          >
-            <Image
-              src={TestBanner}
-              alt="product"
-              className="w-full h-full overflow-hidden"
-            />
-          </a>
+        <ProductSection
+          data={initialData.data.discountProduct}
+          title="محصولات تخفیف دار"
+          link={MAIN_PATH.products}
+        />
+        <div className="mb-12 lg:mb-14 xl:mb-16 pb-0.5 lg:pb-1 xl:pb-0 h-48">
+          <AdsBanner />
         </div>
-        <ProductSection title="محصولات جدید" link={MAIN_PATH.products} />
+        <ProductSection
+          data={initialData.data.newestProduct}
+          title="محصولات جدید"
+          link={MAIN_PATH.products}
+        />
         <Services />
       </MainLayout>
     </>

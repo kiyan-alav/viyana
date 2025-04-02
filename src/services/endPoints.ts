@@ -9,6 +9,9 @@ export const REGISTER_USER = "/api/auth/register";
 // =========== START MAIN ENDPOINT ===========
 export const MESSAGE = "/api/message";
 export const COMMENT = "/api/comment";
+export const BANNER = "/api/banner";
+export const CATEGORY = "/api/category";
+export const INITIAL = "/api/initial";
 // =========== END MAIN ENDPOINT ===========
 
 // =========== START ADMIN ENDPOINT ===========

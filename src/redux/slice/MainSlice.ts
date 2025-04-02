@@ -1,7 +1,18 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { SendComment, sendComment, sendMessage, SendMessage } from "@/services/main/post";
+import {
+  SendComment,
+  sendComment,
+  sendMessage,
+  SendMessage,
+} from "@/services/main/post";
 import { toast } from "react-toastify";
 import { TOAST_OPTIONS } from "@/utils/Toast";
+import {
+  getBannerList,
+  getCategoryList,
+  getInitialData,
+} from "@/services/main/get";
+import { BannerItem, CategoryItem, InitialData } from "./types/mainSlice.types";
 
 export const sendMessageToServer = createAsyncThunk(
   "main/sendMessageToServer",
@@ -25,12 +36,65 @@ export const sendCommentToServer = createAsyncThunk(
   }
 );
 
+export const getBannerListFromServer = createAsyncThunk(
+  "main/getBannerListFromServer",
+  async () => {
+    const response = await getBannerList();
+    if (response.status === 200) {
+      return response.data.data;
+    }
+  }
+);
+
+export const getCategoryListFromServer = createAsyncThunk(
+  "main/getCategoryListFromServer",
+  async () => {
+    const response = await getCategoryList();
+    if (response.status === 200) {
+      return response.data.data;
+    }
+  }
+);
+
+export const getInitialDataFromServer = createAsyncThunk(
+  "main/getInitialDataFromServer",
+  async () => {
+    const response = await getInitialData();
+    if (response.status === 200) {
+      return response.data.data;
+    }
+  }
+);
+
+interface InitialState {
+  bannerList: BannerItem[] | [];
+  categoryList: CategoryItem[] | [];
+  initialData: InitialData | undefined;
+}
+
+const initialState: InitialState = {
+  bannerList: [],
+  categoryList: [],
+  initialData: undefined,
+};
+
 const mainSlice = createSlice({
   name: "main",
-  initialState: {},
+  initialState,
   reducers: {},
 
-  extraReducers: (builder) => {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(getBannerListFromServer.fulfilled, (state, action) => {
+        state.bannerList = action.payload;
+      })
+      .addCase(getCategoryListFromServer.fulfilled, (state, action) => {
+        state.categoryList = action.payload;
+      })
+      .addCase(getInitialDataFromServer.fulfilled, (state, action) => {
+        state.initialData = action.payload;
+      });
+  },
 });
 
 export default mainSlice.reducer;

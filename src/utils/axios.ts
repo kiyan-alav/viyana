@@ -5,7 +5,7 @@ import store from "@/redux/store";
 import { getRefreshTokenFromServer } from "@/redux/slice/AuthSlice";
 
 const axiosInstance: AxiosInstance = axios.create({
-  baseURL: "http://localhost:3001/",
+  baseURL: process.env.SERVER_API_URL,
   headers: {
     "Content-Type": "application/json",
   },
