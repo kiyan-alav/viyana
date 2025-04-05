@@ -1,17 +1,19 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Select, SelectItem, Slider, Switch } from "@heroui/react";
-
-const categories = [
-  { key: "1", label: "دسته بندی 1" },
-  { key: "2", label: "دسته بندی 2" },
-  { key: "3", label: "دسته بندی 3" },
-  { key: "4", label: "دسته بمدی 4" },
-];
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { getCategoryListFromServer } from "@/redux/slice/MainSlice";
 
 function ProductsFilter() {
   const pathname = usePathname();
+
+  const { categoryList } = useAppSelector((state) => state.main);
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(getCategoryListFromServer());
+  }, [dispatch]);
 
   return (
     <div className="col-span-4 md:col-span-1">
@@ -21,8 +23,8 @@ function ProductsFilter() {
             <p className="md:text-sm text-base font-bold">دسته بندی فلان</p>
           ) : (
             <Select className="max-w-xs" label="دسته بندی...">
-              {categories.map((category) => (
-                <SelectItem key={category.key}>{category.label}</SelectItem>
+              {categoryList.map((category) => (
+                <SelectItem key={category._id}>{category.name}</SelectItem>
               ))}
             </Select>
           )}

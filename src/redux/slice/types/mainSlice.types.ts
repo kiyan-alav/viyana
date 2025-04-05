@@ -28,3 +28,8 @@ export interface InitialData {
   discountProduct: ProductItem[] | [];
   newestProduct: ProductItem[] | [];
 }
+
+export interface ProductDetails {
+  product: [];
+  commentProduct: [];
+}

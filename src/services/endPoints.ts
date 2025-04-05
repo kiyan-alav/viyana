@@ -12,6 +12,7 @@ export const COMMENT = "/api/comment";
 export const BANNER = "/api/banner";
 export const CATEGORY = "/api/category";
 export const INITIAL = "/api/initial";
+export const PRODUCT = "/api/product";
 // =========== END MAIN ENDPOINT ===========
 
 // =========== START ADMIN ENDPOINT ===========

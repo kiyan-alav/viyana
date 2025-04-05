@@ -11,8 +11,15 @@ import {
   getBannerList,
   getCategoryList,
   getInitialData,
+  getProductDetails,
+  getProductList,
 } from "@/services/main/get";
-import { BannerItem, CategoryItem, InitialData } from "./types/mainSlice.types";
+import {
+  BannerItem,
+  CategoryItem,
+  InitialData,
+  ProductItem,
+} from "./types/mainSlice.types";
 
 export const sendMessageToServer = createAsyncThunk(
   "main/sendMessageToServer",
@@ -66,16 +73,38 @@ export const getInitialDataFromServer = createAsyncThunk(
   }
 );
 
+export const getProductListFromServer = createAsyncThunk(
+  "main/getProductListFromServer",
+  async () => {
+    const response = await getProductList();
+    if (response.status === 200) {
+      return response.data.data;
+    }
+  }
+);
+
+export const getProductDetailsFromServer = createAsyncThunk(
+  "main/getProductDetailsFromServer",
+  async (id: string) => {
+    const response = await getProductDetails(id);
+    if (response.status === 200) {
+      return response.data.data;
+    }
+  }
+);
+
 interface InitialState {
   bannerList: BannerItem[] | [];
   categoryList: CategoryItem[] | [];
   initialData: InitialData | undefined;
+  productList: ProductItem[] | [];
 }
 
 const initialState: InitialState = {
   bannerList: [],
   categoryList: [],
   initialData: undefined,
+  productList: [],
 };
 
 const mainSlice = createSlice({
@@ -93,6 +122,9 @@ const mainSlice = createSlice({
       })
       .addCase(getInitialDataFromServer.fulfilled, (state, action) => {
         state.initialData = action.payload;
+      })
+      .addCase(getProductListFromServer.fulfilled, (state, action) => {
+        state.productList = action.payload;
       });
   },
 });

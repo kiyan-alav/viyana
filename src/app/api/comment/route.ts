@@ -30,7 +30,13 @@ export async function POST(req: Request) {
       );
     }
 
-    await Comment.create({ rate, commentBody, email, product: productId, user: user._id});
+    await Comment.create({
+      rate,
+      commentBody,
+      email,
+      product: productId,
+      user: user._id,
+    });
 
     return Response.json(
       { message: "نظر شما با موفقیت ثبت شد" },

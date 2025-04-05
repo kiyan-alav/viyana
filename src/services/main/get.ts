@@ -1,5 +1,12 @@
 import axiosInstance from "@/utils/axios";
-import { BANNER, CATEGORY, INITIAL, ME, REFRESH_TOKEN } from "../endPoints";
+import {
+  BANNER,
+  CATEGORY,
+  INITIAL,
+  ME,
+  PRODUCT,
+  REFRESH_TOKEN,
+} from "../endPoints";
 
 export const getMe = async function () {
   return await axiosInstance.get(ME);
@@ -19,4 +26,12 @@ export const getCategoryList = async function () {
 
 export const getInitialData = async function () {
   return await axiosInstance.get(INITIAL);
+};
+
+export const getProductList = async function () {
+  return await axiosInstance.get(`${PRODUCT}/list`);
+};
+
+export const getProductDetails = async function (id: string) {
+  return await axiosInstance.get(`${PRODUCT}/${id}`);
 };
