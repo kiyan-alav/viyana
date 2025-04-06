@@ -6,7 +6,11 @@ import TestSlider1 from "@/public/images/banner-2.jpg";
 import TestSlider2 from "@/public/images/banner-3.jpg";
 import TestSlider3 from "@/public/images/banner-8.jpg";
 
-function ProductDetailSlider() {
+interface ProductDetailSliderProps {
+  productImages: string[]
+}
+
+function ProductDetailSlider({productImages}: ProductDetailSliderProps) {
   return (
     <>
       <div className="h-[500]">
@@ -22,33 +26,18 @@ function ProductDetailSlider() {
           modules={[Autoplay, Pagination]}
           className="h-full"
         >
-          <SwiperSlide className="rounded-lg overflow-hidden">
-            <div className="h-full w-full">
-              <Image
-                src={TestSlider1}
-                alt="logo"
-                className="w-full h-full overflow-hidden"
-              />
-            </div>
-          </SwiperSlide>
-          <SwiperSlide className="rounded-lg overflow-hidden">
-            <div className="h-full w-full">
-              <Image
-                src={TestSlider2}
-                alt="logo"
-                className="w-full h-full overflow-hidden"
-              />
-            </div>
-          </SwiperSlide>
-          <SwiperSlide className="rounded-lg overflow-hidden">
-            <div className="h-full w-full">
-              <Image
-                src={TestSlider3}
-                alt="logo"
-                className="w-full h-full overflow-hidden"
-              />
-            </div>
-          </SwiperSlide>
+          {
+            productImages?.map((image, idx) => <SwiperSlide className="rounded-lg overflow-hidden" key={idx}>
+              <div className="h-[30vh] w-full relative">
+                <Image
+                    src={image ?? ""}
+                    alt="logo"
+                    fill
+                    className="overflow-hidden"
+                />
+              </div>
+            </SwiperSlide>)
+          }
         </Swiper>
       </div>
       <div className="">
@@ -66,33 +55,18 @@ function ProductDetailSlider() {
           modules={[Autoplay, Pagination]}
           className="h-full"
         >
-          <SwiperSlide className="rounded-lg overflow-hidden">
-            <div className="h-full w-full">
-              <Image
-                src={TestSlider1}
-                alt="logo"
-                className="w-full h-full overflow-hidden"
-              />
-            </div>
-          </SwiperSlide>
-          <SwiperSlide className="rounded-lg overflow-hidden">
-            <div className="h-full w-full">
-              <Image
-                src={TestSlider2}
-                alt="logo"
-                className="w-full h-full overflow-hidden"
-              />
-            </div>
-          </SwiperSlide>
-          <SwiperSlide className="rounded-lg overflow-hidden">
-            <div className="h-full w-full">
-              <Image
-                src={TestSlider3}
-                alt="logo"
-                className="w-full h-full overflow-hidden"
-              />
-            </div>
-          </SwiperSlide>
+          {
+            productImages?.map((image, idx) => <SwiperSlide className="rounded-lg overflow-hidden" key={idx}>
+              <div className="h-44 w-44 relative">
+                <Image
+                    src={image}
+                    alt="logo"
+                    fill
+                    className="overflow-hidden"
+                />
+              </div>
+            </SwiperSlide>)
+          }
         </Swiper>
       </div>
     </>

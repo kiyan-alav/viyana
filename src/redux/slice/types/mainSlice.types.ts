@@ -29,7 +29,34 @@ export interface InitialData {
   newestProduct: ProductItem[] | [];
 }
 
+export type ProductData = {
+  _id: string;
+  title: string;
+  price: number;
+  category: {
+    _id: string,
+    name: string
+  },
+  stock: number
+  discount: number
+  specifications: string
+  details: string
+  productImages: string[]
+}
+
+export type CommentProductData = {
+  _id: string,
+  rate: number,
+  commentBody: string
+  user: {
+    _id: string,
+    firstName: string
+    lastName: string
+    avatar: string
+  }
+}
+
 export interface ProductDetails {
-  product: [];
-  commentProduct: [];
+  product: ProductData[];
+  commentProduct: CommentProductData[];
 }

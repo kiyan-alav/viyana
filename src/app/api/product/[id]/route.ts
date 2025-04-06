@@ -26,7 +26,7 @@ export async function GET(_: Request, { params }: { params: { id: string } }) {
       product: id,
       status: "ACCEPTED",
     })
-      .populate("user", "_id firstName lastName")
+      .populate("user", "_id firstName lastName avatar")
       .select("rate commentBody");
 
     return Response.json(
