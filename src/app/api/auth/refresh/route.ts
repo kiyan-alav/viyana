@@ -24,7 +24,6 @@ export async function GET() {
     try {
       refreshTokenPayload = verifyRefreshToken(refreshToken) as MyJwtPayload;
     } catch (error) {
-      console.log("Invalid Refresh Token:", error);
       cookieStore.delete("accessToken");
       cookieStore.delete("refreshToken");
       return Response.json(

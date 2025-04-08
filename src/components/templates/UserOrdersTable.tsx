@@ -16,6 +16,11 @@ import {
   ModalFooter,
 } from "@heroui/modal";
 import { useDisclosure } from "@heroui/react";
+import {useAppDispatch, useAppSelector} from "@/redux/hooks";
+import {useEffect, useState} from "react";
+import {getOrderListFromServer} from "@/redux/slice/MyAccountSlice";
+import moment from "jalali-moment";
+import {OrderItem, OrdersData} from "@/redux/slice/types/myAccount.types";
 
 const tableColumns = [
   { label: "سفارش", key: "order" },
@@ -45,6 +50,15 @@ const rows = [
 function UserOrdersTable() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
+  const {ordersData} = useAppSelector(state => state.myAccount)
+  const dispatch = useAppDispatch()
+
+  const [order, setOrder] = useState<OrdersData | undefined>()
+
+  useEffect(() => {
+    dispatch(getOrderListFromServer())
+  }, [dispatch])
+
   return (
     <>
       <Table
@@ -61,15 +75,18 @@ function UserOrdersTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {rows.map((row) => (
-            <TableRow key={row.key}>
-              <TableCell>{row.order}</TableCell>
-              <TableCell>{row.date}</TableCell>
-              <TableCell>{row.status}</TableCell>
-              <TableCell>{row.total}</TableCell>
+          {ordersData.map((order) => (
+            <TableRow key={order._id}>
+              <TableCell>{order.orderNumber}</TableCell>
+              <TableCell>{moment(order.createdAt, 'YYYY/MM/DD').locale('fa').format('jD jMMMM jYYYY')}</TableCell>
+              <TableCell>{order.status === "PENDING" ? "در انتظار تایید" : order.status === "ACCEPTED" ? "تایید شده" : "رد شده"}</TableCell>
+              <TableCell>{`${order.totalPrice.toLocaleString("ir-fa")} تومان برای ${order.totalQuantity} کالا`}</TableCell>
               <TableCell>
                 <Button
-                  onPress={onOpen}
+                  onPress={() => {
+                    onOpen()
+                    setOrder(order)
+                  }}
                   className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer transition ease-in-out duration-300 font-semibold text-center justify-center border-0 border-transparent rounded-md bg-palette-50 text-white px-4 py-2.5 hover:text-white hover:bg-gray-600 hover:shadow w-max"
                 >
                   مشاهده
@@ -92,7 +109,7 @@ function UserOrdersTable() {
                     شماره سفارش
                   </h3>
                   <p className="text-palette-50 text-sm lg:text-base font-medium">
-                    #3203
+                    {order?.orderNumber}
                   </p>
                 </div>
                 <div className="flex items-center">
@@ -100,7 +117,7 @@ function UserOrdersTable() {
                     تاریخ پرداخت
                   </h3>
                   <p className="text-palette-50 text-sm lg:text-base font-medium">
-                    ۲۷ اسفند ۱۳۹۹
+                    {moment(order?.createdAt, 'YYYY/MM/DD').locale('fa').format('jD jMMMM jYYYY')}
                   </p>
                 </div>
                 <div className="flex flex-col gap-4">
@@ -108,38 +125,21 @@ function UserOrdersTable() {
                     جزئیات اقلام
                   </h3>
                   <div className="flex flex-col gap-4">
-                    <div className="flex items-center">
-                      <h4 className="flex-1 text-palette-50 text-sm lg:text-base font-medium">
-                        نایک مشکی
-                      </h4>
-                      <p className="text-palette-50 text-sm lg:text-base">
-                        $10.00
-                      </p>
-                    </div>
-                    <div className="flex items-center">
-                      <h4 className="flex-1 text-palette-50 text-sm lg:text-base font-medium">
-                        نایک مشکی
-                      </h4>
-                      <p className="text-palette-50 text-sm lg:text-base">
-                        $10.00
-                      </p>
-                    </div>
-                    <div className="flex items-center">
-                      <h4 className="flex-1 text-palette-50 text-sm lg:text-base font-medium">
-                        نایک مشکی
-                      </h4>
-                      <p className="text-palette-50 text-sm lg:text-base">
-                        $10.00
-                      </p>
-                    </div>
-                    <div className="flex items-center">
-                      <h4 className="flex-1 text-palette-50 text-sm lg:text-base font-medium">
-                        نایک مشکی
-                      </h4>
-                      <p className="text-palette-50 text-sm lg:text-base">
-                        $10.00
-                      </p>
-                    </div>
+                    {
+                      order?.items.map(item => <div className="flex items-center">
+                        <h4 className="flex-1 text-palette-50 text-sm lg:text-base font-medium">
+                          {item.product.title} ({item.quantity}×)
+                        </h4>
+                        <div className="flex flex-col items-end">
+                          <p className="text-palette-50 text-sm lg:text-base">
+                            {(item.product.price * item.quantity).toLocaleString("ir-fa")} تومان
+                          </p>
+                          <p className="text-palette-50 text-sm lg:text-base">
+                            {(item.product.price * item.product.discount / 100 * item.quantity).toLocaleString("ir-fa")} تومان تخفیف
+                          </p>
+                        </div>
+                      </div>)
+                    }
                   </div>
                 </div>
               </ModalBody>

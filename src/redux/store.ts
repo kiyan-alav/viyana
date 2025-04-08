@@ -9,7 +9,7 @@ const store = configureStore({
     auth: authReducer,
     main: mainReducer,
     admin: adminReducer,
-    muAccount: myAccountReducer,
+    myAccount: myAccountReducer,
   },
 });
 

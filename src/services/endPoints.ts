@@ -13,6 +13,7 @@ export const BANNER = "/api/banner";
 export const CATEGORY = "/api/category";
 export const INITIAL = "/api/initial";
 export const PRODUCT = "/api/product";
+export const ORDER = "/api/order";
 // =========== END MAIN ENDPOINT ===========
 
 // =========== START ADMIN ENDPOINT ===========
@@ -27,4 +28,5 @@ export const ADMIN_MESSAGE = "/api/admin/message";
 // =========== START MY ACCOUNT ENDPOINT ===========
 export const CHANGE_PASSWORD = "/api/user/password";
 export const DETAILS_ACCOUNT = "/api/user/details-account";
+export const ORDERS_ACCOUNT = "/api/user/order";
 // =========== END MY ACCOUNT ENDPOINT ===========

@@ -42,7 +42,6 @@ export async function PUT(
       { status: 200 }
     );
   } catch (e) {
-    console.log(e);
     return Response.json({ message: e }, { status: 500 });
   }
 }

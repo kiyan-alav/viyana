@@ -88,7 +88,6 @@ export async function PATCH(
       { status: 200 }
     );
   } catch (e) {
-    console.log(e);
     return Response.json({ message: e }, { status: 500 });
   }
 }

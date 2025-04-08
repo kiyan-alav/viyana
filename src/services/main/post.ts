@@ -3,7 +3,7 @@ import {
   COMMENT,
   LOGIN_USER,
   LOGOUT_USER,
-  MESSAGE,
+  MESSAGE, ORDER,
   REGISTER_USER,
 } from "../endPoints";
 
@@ -34,6 +34,10 @@ export type SendComment = {
   productId: string;
 };
 
+export type ApplyOrder = {
+  items: {product: string, quantity: number}[]
+}
+
 export const loginUser = async function (data: LoginUser) {
   return await axiosInstance.post(LOGIN_USER, data);
 };
@@ -52,4 +56,8 @@ export const sendMessage = async function (data: SendMessage) {
 
 export const sendComment = async function (data: SendComment) {
   return await axiosInstance.post(COMMENT, data);
+};
+
+export const applyOrder = async function (data: ApplyOrder) {
+  return await axiosInstance.post(ORDER, data);
 };

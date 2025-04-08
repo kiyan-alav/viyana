@@ -48,7 +48,6 @@ export async function GET() {
       { status: 200 }
     );
   } catch (error) {
-    console.log(error);
     return Response.json({ message: error }, { status: 500 });
   }
 }

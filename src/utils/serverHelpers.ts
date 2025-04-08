@@ -32,7 +32,6 @@ export async function getUserData() {
       return null;
     }
 
-    console.log("refreshRes ==>", refreshRes);
     res = await fetch(`${process.env.SERVER_API_URL}/api/auth/me`, {
       cache: "no-store",
       headers: {
