@@ -1,12 +1,12 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import {
-  getBannerList,
-  getCategoryList,
-  getCommentList,
-  getDashboardData,
-  getMessageList,
-  getProductList,
-  getSingleProduct,
+    getBannerList,
+    getCategoryList,
+    getCommentList,
+    getDashboardData,
+    getMessageList,
+    getProductList,
+    getSingleProduct, getUserList, getUserOrdersList,
 } from "@/services/admin/get";
 import {
   BannerItem,
@@ -36,9 +36,10 @@ import {
   editProduct,
   rejectComment,
 } from "@/services/admin/patch";
+import {banUser, orderStatus} from "@/services/admin/put";
 // import { editBanner } from "@/services/admin/patch";
 
-// -------------------- START PRODUCT --------------------
+// -------------------- START DASHBOARD --------------------
 export const getDashboardDataFromServer = createAsyncThunk(
   "admin/getDashboardDataFromServer",
   async () => {
@@ -48,7 +49,40 @@ export const getDashboardDataFromServer = createAsyncThunk(
     }
   }
 );
-// -------------------- END PRODUCT --------------------
+// -------------------- END DASHBOARD --------------------
+
+// -------------------- START USER --------------------
+export const getUserListFromServer = createAsyncThunk("admin/getUserListFromServer", async () => {
+    const response = await getUserList()
+    if(response.status === 200){
+        return response.data.data;
+    }
+})
+
+export const getUserOrdersListFromServer = createAsyncThunk("admin/getUserOrdersListFromServer", async (id: string) => {
+    const response = await getUserOrdersList(id)
+    if(response.status === 200){
+        return response.data.data;
+    }
+})
+
+export const banUserToServer = createAsyncThunk("admin/banUserToServer", async (id: string, {dispatch}) => {
+    const response = await banUser(id)
+    if(response.status === 200){
+        toast.success(response.data.message, TOAST_OPTIONS);
+        dispatch(getUserListFromServer())
+    }
+})
+
+export const orderStatusToServer = createAsyncThunk("admin/orderStatusToServer", async ({id, status}: {id: string, status: string}, {dispatch}) => {
+    const response = await orderStatus({id, status})
+    if(response.status === 200){
+        toast.success(response.data.message, TOAST_OPTIONS);
+        dispatch(getUserOrdersListFromServer(id))
+    }
+})
+
+// -------------------- END USER --------------------
 
 // -------------------- START PRODUCT --------------------
 export const getProductListFromServer = createAsyncThunk(

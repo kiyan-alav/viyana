@@ -5,7 +5,7 @@ import {
   ADMIN_COMMENT,
   ADMIN_DASHBOARD,
   ADMIN_MESSAGE,
-  ADMIN_PRODUCT,
+  ADMIN_PRODUCT, ADMIN_USER,
 } from "@/services/endPoints";
 
 export const getDashboardData = async function () {
@@ -34,4 +34,12 @@ export const getBannerList = async function () {
 
 export const getMessageList = async function () {
   return await axiosInstance.get(`${ADMIN_MESSAGE}/list`);
+};
+
+export const getUserList = async function () {
+  return await axiosInstance.get(`${ADMIN_USER}/list`);
+};
+
+export const getUserOrdersList = async function (id: string) {
+  return await axiosInstance.get(`${ADMIN_USER}/order/${id}`);
 };

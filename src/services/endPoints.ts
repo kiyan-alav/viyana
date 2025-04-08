@@ -18,6 +18,7 @@ export const ORDER = "/api/order";
 
 // =========== START ADMIN ENDPOINT ===========
 export const ADMIN_DASHBOARD = "/api/admin/dashboard";
+export const ADMIN_USER = "/api/admin/user";
 export const ADMIN_PRODUCT = "/api/admin/product";
 export const ADMIN_CATEGORY = "/api/admin/category";
 export const ADMIN_COMMENT = "/api/admin/comment";
