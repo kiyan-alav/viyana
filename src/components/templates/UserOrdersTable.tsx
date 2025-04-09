@@ -20,7 +20,7 @@ import {useAppDispatch, useAppSelector} from "@/redux/hooks";
 import {useEffect, useState} from "react";
 import {getOrderListFromServer} from "@/redux/slice/MyAccountSlice";
 import moment from "jalali-moment";
-import {OrderItem, OrdersData} from "@/redux/slice/types/myAccount.types";
+import {OrdersData} from "@/redux/slice/types/myAccount.types";
 
 const tableColumns = [
   { label: "سفارش", key: "order" },

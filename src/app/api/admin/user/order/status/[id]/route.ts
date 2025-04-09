@@ -11,9 +11,10 @@ export async function PUT(req: Request, {params}: { params: { id: string } }){
             return Response.json({message: "شناسه معتبر نیست!"}, {status: 400});
         }
 
-        const {status} = req.json()
+        const {status} = await req.json()
 
         const validStatuses = ["PENDING", "ACCEPTED", "CANCELED"];
+
         if (!validStatuses.includes(status)) {
             return Response.json({ message: "وضعیت نامعتبر است!" }, { status: 400 });
         }

@@ -61,11 +61,7 @@ function AdminLayout({
                     : ""
                 }`}
               >
-                <Icon
-                  icon="material-symbols:dashboard-rounded"
-                  width="24"
-                  height="24"
-                />
+                <Icon icon="mdi:users" width="24" height="24" />
                 کاربران
               </Link>
               <Link

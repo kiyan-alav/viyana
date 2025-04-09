@@ -9,6 +9,7 @@ export interface DashboardData {
   categoriesCount: number;
   commentsCount: number;
   messagesCount: number;
+  ordersCount: number
 }
 
 export interface ProductItem {
@@ -69,4 +70,39 @@ export interface MessageItem {
   title: string;
   text: string;
   createdAt: string;
+}
+
+export interface UserItem {
+  _id: string
+  firstName: string
+  lastName: string
+  mobile: string
+  email: string
+  createdAt: string
+  isActive: boolean
+  role: string
+}
+
+export interface UserOrderItem {
+  _id: string
+  orderNumber: string
+  status: string
+  totalPrice: number
+  totalQuantity: number
+  createdAt: string
+  user: {
+    _id: string
+    firstName: string
+    lastName: string
+  }
+  items: {
+    _id: string
+    quantity: number
+    product: {
+      _id: string
+      discount: number
+      price: number
+      title: string
+    }
+  }[]
 }

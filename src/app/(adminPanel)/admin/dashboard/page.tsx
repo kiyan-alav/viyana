@@ -26,6 +26,11 @@ export default function Dashboard() {
         }
         value={dashboardData?.usersCount as number}
       />
+        <AdminDashboardBox
+            title=" سفارشات"
+            icon={<Icon icon="lets-icons:order-fill" width="24" height="24" />}
+            value={dashboardData?.ordersCount as number}
+        />
       <AdminDashboardBox
         title=" محصولات"
         icon={<Icon icon="dashicons:products" width="24" height="24" />}

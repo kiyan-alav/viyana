@@ -25,6 +25,7 @@ export const USER_PANEL_PATH = {
 export const ADMIN_PANEL_PATH = {
   dashboard: path("/admin", "dashboard"),
   users: path("/admin", "users"),
+  userOrders: (id: string) => path("/admin", `users/orders/${id}`),
   products: path("/admin", "products"),
   editProduct: (id: string) => path("/admin", `products/${id}`),
   newProduct: path("/admin", `products/new`),
