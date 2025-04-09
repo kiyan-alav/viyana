@@ -2,8 +2,9 @@ import connectToDB from "@/configs/db";
 import Order from "@/models/Order";
 import {cookies} from "next/headers";
 import {verifyAccessToken} from "@/utils/auth";
+import {paginate} from "@/utils/paginate";
 
-export async function GET(){
+export async function GET(req: Request){
     try {
         await connectToDB()
         const cookieStore = await cookies()
@@ -16,13 +17,18 @@ export async function GET(){
             );
         }
 
-        const userOrders = await Order.find({user: isValidAccessToken.id}).populate({
+        const {searchParams} = new URL(req.url)
+        const page = Number(searchParams.get("page")) || 1;
+        const limit = Number(searchParams.get("limit")) || 10;
+
+        const query =  Order.find({user: isValidAccessToken.id}).populate({
             path: "items.product",
             select: "_id title price discount",
         }).select("_id orderNumber status items totalQuantity totalPrice createdAt")
-        console.log(userOrders)
 
-        return Response.json({ data: userOrders }, { status: 200 });
+        const result = await paginate(query, page, limit);
+
+        return Response.json(result, { status: 200 });
     }catch (e) {
         return Response.json({ message: e }, { status: 500 });
     }
