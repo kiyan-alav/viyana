@@ -26,8 +26,6 @@ function ProductDetailsContent({ productId }: ProductDetailsContentProps) {
     dispatch(getProductDetailsFromServer(productId));
   }, [dispatch, productId]);
 
-  console.log(productDetailsData?.product);
-
   return (
     <div className="grid grid-cols-2 gap-8">
       <div className="col-span-2 md:col-span-1 flex flex-col gap-4">
