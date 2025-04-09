@@ -13,11 +13,13 @@ import {
   TableRow,
 } from "@heroui/table";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   deleteProductOfServer,
   getProductListFromServer,
 } from "@/redux/slice/AdminSlice";
+import { Pagination } from "@heroui/react";
+import { ProductItem } from "@/redux/slice/types/adminSlice.types";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -30,6 +32,8 @@ const tableColumns = [
 function AdminProductTable() {
   const dispatch = useAppDispatch();
   const { productList } = useAppSelector((state) => state.admin);
+
+  const [currentPage, setCurrentPage] = useState(1);
 
   const deleteProductHandler = function (id: string) {
     Swal.fire({
@@ -50,8 +54,10 @@ function AdminProductTable() {
   };
 
   useEffect(() => {
-    dispatch(getProductListFromServer());
-  }, [dispatch]);
+    dispatch(getProductListFromServer({ page: currentPage }));
+  }, [dispatch, currentPage]);
+
+  const productData = (productList?.data ?? []) as ProductItem[];
 
   return (
     <div className="flex flex-col gap-4">
@@ -76,7 +82,7 @@ function AdminProductTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {productList.map((product, index) => (
+          {productData.map((product, index) => (
             <TableRow key={product._id}>
               <TableCell>{index + 1}</TableCell>
               <TableCell>
@@ -118,6 +124,14 @@ function AdminProductTable() {
           ))}
         </TableBody>
       </Table>
+      <div className="ltrClass my-8 flex justify-center">
+        <Pagination
+          color="primary"
+          page={currentPage}
+          total={productList?.totalPage as number}
+          onChange={setCurrentPage}
+        />
+      </div>
     </div>
   );
 }

@@ -18,8 +18,8 @@ import {
   BannerItem,
   CategoryItem,
   InitialData,
+  ProductDataCollection,
   ProductDetails,
-  ProductItem,
 } from "./types/mainSlice.types";
 
 export const sendMessageToServer = createAsyncThunk(
@@ -76,10 +76,10 @@ export const getInitialDataFromServer = createAsyncThunk(
 
 export const getProductListFromServer = createAsyncThunk(
   "main/getProductListFromServer",
-  async () => {
-    const response = await getProductList();
+  async (params?: { page?: number; limit?: number }) => {
+    const response = await getProductList(params);
     if (response.status === 200) {
-      return response.data.data;
+      return response.data;
     }
   }
 );
@@ -98,7 +98,7 @@ interface InitialState {
   bannerList: BannerItem[] | [];
   categoryList: CategoryItem[] | [];
   initialData: InitialData | null;
-  productList: ProductItem[] | [];
+  productList: ProductDataCollection | null;
   productDetailsData: ProductDetails | null;
 }
 
@@ -106,7 +106,7 @@ const initialState: InitialState = {
   bannerList: [],
   categoryList: [],
   initialData: null,
-  productList: [],
+  productList: null,
   productDetailsData: null,
 };
 

@@ -15,7 +15,7 @@ import {
   ModalBody,
   ModalFooter,
 } from "@heroui/modal";
-import { Chip, useDisclosure } from "@heroui/react";
+import { Chip, Pagination, useDisclosure } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -26,6 +26,7 @@ import {
   rejectCommentToServer,
 } from "@/redux/slice/AdminSlice";
 import moment from "moment-jalaali";
+import { CommentItem } from "@/redux/slice/types/adminSlice.types";
 
 moment.loadPersian({ usePersianDigits: false });
 
@@ -45,6 +46,7 @@ function AdminCommentTable() {
   const dispatch = useAppDispatch();
 
   const [commentBody, setCommentBody] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const approveCommentHandler = function (id: string) {
     Swal.fire({
@@ -83,8 +85,10 @@ function AdminCommentTable() {
   };
 
   useEffect(() => {
-    dispatch(getCommentListFromServer());
-  }, [dispatch]);
+    dispatch(getCommentListFromServer({ page: currentPage }));
+  }, [dispatch, currentPage]);
+
+  const commentData = (commentList?.data ?? []) as CommentItem[];
 
   return (
     <>
@@ -102,7 +106,7 @@ function AdminCommentTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {commentList.map((comment, index) => (
+          {commentData.map((comment, index) => (
             <TableRow key={comment._id}>
               <TableCell>{index + 1}</TableCell>
               <TableCell>{`${comment.user.firstName} ${comment.user.lastName}`}</TableCell>
@@ -174,6 +178,14 @@ function AdminCommentTable() {
           ))}
         </TableBody>
       </Table>
+      <div className="ltrClass my-8 flex justify-center">
+        <Pagination
+          color="primary"
+          page={currentPage}
+          total={commentList?.totalPage as number}
+          onChange={setCurrentPage}
+        />
+      </div>
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="sm">
         <ModalContent>
           {(onClose) => (

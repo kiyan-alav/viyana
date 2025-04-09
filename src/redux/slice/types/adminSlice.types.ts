@@ -1,3 +1,10 @@
+import { Paginate } from "./base.types";
+
+export interface PaginatedResponse<T> extends Paginate {
+  data: T[];
+}
+
+
 export type EditFormDataToServerParam = {
   id: string;
   data: FormData;
@@ -106,3 +113,10 @@ export interface UserOrderItem {
     };
   }[];
 }
+
+export type UserOrderData = PaginatedResponse<UserOrderItem>;
+export type UserData = PaginatedResponse<UserItem>;
+export type ProductData = PaginatedResponse<ProductItem>;
+export type CategoryData = PaginatedResponse<CategoryItem>;
+export type CommentData = PaginatedResponse<CommentItem>;
+export type MessageData = PaginatedResponse<MessageItem>;

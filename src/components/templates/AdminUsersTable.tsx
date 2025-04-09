@@ -10,7 +10,7 @@ import {
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   banUserToServer,
   getUserListFromServer,
@@ -19,6 +19,7 @@ import { UserItem } from "@/redux/slice/types/adminSlice.types";
 import moment from "jalali-moment";
 import Link from "next/link";
 import { ADMIN_PANEL_PATH } from "@/routes/path";
+import { Pagination } from "@heroui/react";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -32,6 +33,8 @@ const tableColumns = [
 function AdminUsersTable() {
   const { userList } = useAppSelector((state) => state.admin);
   const dispatch = useAppDispatch();
+
+  const [currentPage, setCurrentPage] = useState(1);
 
   const banUserHandler = function (id: string, isActive: boolean) {
     Swal.fire({
@@ -54,8 +57,10 @@ function AdminUsersTable() {
   };
 
   useEffect(() => {
-    dispatch(getUserListFromServer());
-  }, [dispatch]);
+    dispatch(getUserListFromServer({ page: currentPage }));
+  }, [dispatch, currentPage]);
+
+  const userData = (userList?.data ?? []) as UserItem[];
 
   return (
     <>
@@ -73,7 +78,7 @@ function AdminUsersTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {userList.map((user: UserItem, idx) => (
+          {userData.map((user: UserItem, idx) => (
             <TableRow key={user._id}>
               <TableCell>{idx + 1}</TableCell>
               <TableCell>{`${user.firstName} ${user.lastName}`}</TableCell>
@@ -120,6 +125,14 @@ function AdminUsersTable() {
           ))}
         </TableBody>
       </Table>
+      <div className="ltrClass my-8 flex justify-center">
+        <Pagination
+          color="primary"
+          page={currentPage}
+          total={userList?.totalPage as number}
+          onChange={setCurrentPage}
+        />
+      </div>
     </>
   );
 }

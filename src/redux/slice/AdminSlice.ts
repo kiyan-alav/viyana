@@ -12,14 +12,15 @@ import {
 } from "@/services/admin/get";
 import {
   BannerItem,
-  CategoryItem,
-  CommentItem,
+  CategoryData,
+  CommentData,
   DashboardData,
   EditFormDataToServerParam,
-  MessageItem,
+  MessageData,
+  ProductData,
   ProductItem,
-  UserItem,
-  UserOrderItem,
+  UserData,
+  UserOrderData,
 } from "@/redux/slice/types/adminSlice.types";
 import {
   deleteBanner,
@@ -58,20 +59,26 @@ export const getDashboardDataFromServer = createAsyncThunk(
 // -------------------- START USER --------------------
 export const getUserListFromServer = createAsyncThunk(
   "admin/getUserListFromServer",
-  async () => {
-    const response = await getUserList();
+  async (params?: { page?: number; limit?: number }) => {
+    const response = await getUserList(params);
     if (response.status === 200) {
-      return response.data.data;
+      return response.data;
     }
   }
 );
 
 export const getUserOrdersListFromServer = createAsyncThunk(
   "admin/getUserOrdersListFromServer",
-  async (id: string) => {
-    const response = await getUserOrdersList(id);
+  async ({
+    id,
+    params,
+  }: {
+    id: string;
+    params?: { page?: number; limit?: number };
+  }) => {
+    const response = await getUserOrdersList({ id, params });
     if (response.status === 200) {
-      return response.data.data;
+      return response.data;
     }
   }
 );
@@ -104,7 +111,7 @@ export const orderStatusToServer = createAsyncThunk(
     const response = await orderStatus({ id, status });
     if (response.status === 200) {
       toast.success(response.data.message, TOAST_OPTIONS);
-      dispatch(getUserOrdersListFromServer(userId));
+      dispatch(getUserOrdersListFromServer({ id: userId }));
     }
   }
 );
@@ -114,10 +121,10 @@ export const orderStatusToServer = createAsyncThunk(
 // -------------------- START PRODUCT --------------------
 export const getProductListFromServer = createAsyncThunk(
   "admin/getProductListFromServer",
-  async () => {
-    const response = await getProductList();
+  async (params?: { page?: number; limit?: number }) => {
+    const response = await getProductList(params);
     if (response.status === 200) {
-      return response.data.data;
+      return response.data;
     }
   }
 );
@@ -170,10 +177,10 @@ export const editProductToServer = createAsyncThunk(
 // -------------------- START CATEGORY --------------------
 export const getCategoryListFromServer = createAsyncThunk(
   "admin/getCategoryListFromServer",
-  async () => {
-    const response = await getCategoryList();
+  async (params?: { page?: number; limit?: number }) => {
+    const response = await getCategoryList(params);
     if (response.status === 200) {
-      return response.data.data;
+      return response.data;
     }
   }
 );
@@ -216,10 +223,10 @@ export const editCategoryToServer = createAsyncThunk(
 // -------------------- START COMMENT --------------------
 export const getCommentListFromServer = createAsyncThunk(
   "admin/getCommentListFromServer",
-  async () => {
-    const response = await getCommentList();
+  async (params?: { page?: number; limit?: number }) => {
+    const response = await getCommentList(params);
     if (response.status === 200) {
-      return response.data.data;
+      return response.data;
     }
   }
 );
@@ -297,10 +304,10 @@ export const deleteBannerOfServer = createAsyncThunk(
 // -------------------- START MESSAGE --------------------
 export const getMessageListFromServer = createAsyncThunk(
   "admin/getMessageListFromServer",
-  async () => {
-    const response = await getMessageList();
+  async (params?: { page?: number; limit?: number }) => {
+    const response = await getMessageList(params);
     if (response.status === 200) {
-      return response.data.data;
+      return response.data;
     }
   }
 );
@@ -319,27 +326,27 @@ export const deleteMessageOfServer = createAsyncThunk(
 // -------------------- END MESSAGE --------------------
 
 interface InitialState {
-  messageList: MessageItem[];
+  messageList: MessageData | null;
   bannerList: BannerItem[];
-  categoryList: CategoryItem[];
-  productList: ProductItem[];
-  singleProduct: ProductItem | undefined;
-  commentList: CommentItem[];
-  dashboardData: DashboardData | undefined;
-  userList: UserItem[] | [];
-  userOrderList: UserOrderItem[] | [];
+  categoryList: CategoryData | null;
+  productList: ProductData | null;
+  singleProduct: ProductItem | null;
+  commentList: CommentData | null;
+  dashboardData: DashboardData | null;
+  userList: UserData | null;
+  userOrderList: UserOrderData | null;
 }
 
 const initialState: InitialState = {
-  messageList: [],
+  messageList: null,
   bannerList: [],
-  categoryList: [],
-  productList: [],
-  singleProduct: undefined,
-  commentList: [],
-  dashboardData: undefined,
-  userList: [],
-  userOrderList: [],
+  categoryList: null,
+  productList: null,
+  singleProduct: null,
+  commentList: null,
+  dashboardData: null,
+  userList: null,
+  userOrderList: null,
 };
 
 const adminSlice = createSlice({

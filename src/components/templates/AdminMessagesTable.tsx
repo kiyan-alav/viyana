@@ -15,7 +15,7 @@ import {
   ModalBody,
   ModalFooter,
 } from "@heroui/modal";
-import { useDisclosure } from "@heroui/react";
+import { Pagination, useDisclosure } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -25,6 +25,7 @@ import {
   getMessageListFromServer,
 } from "@/redux/slice/AdminSlice";
 import moment from "moment-jalaali";
+import { MessageItem } from "@/redux/slice/types/adminSlice.types";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -43,6 +44,7 @@ function AdminMessagesTable() {
   const { messageList } = useAppSelector((state) => state.admin);
 
   const [messageBody, setMessageBody] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const deleteMessageHandler = function (id: string) {
     Swal.fire({
@@ -63,8 +65,10 @@ function AdminMessagesTable() {
   };
 
   useEffect(() => {
-    dispatch(getMessageListFromServer());
-  }, [dispatch]);
+    dispatch(getMessageListFromServer({ page: currentPage }));
+  }, [dispatch, currentPage]);
+
+  const messageData = (messageList?.data ?? []) as MessageItem[];
 
   return (
     <>
@@ -82,7 +86,7 @@ function AdminMessagesTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {messageList.map((message, idx) => (
+          {messageData.map((message, idx) => (
             <TableRow key={message._id}>
               <TableCell>{idx + 1}</TableCell>
               <TableCell>{message.sender ? message.sender : "-"}</TableCell>
@@ -114,6 +118,14 @@ function AdminMessagesTable() {
           ))}
         </TableBody>
       </Table>
+      <div className="ltrClass my-8 flex justify-center">
+        <Pagination
+          color="primary"
+          page={currentPage}
+          total={messageList?.totalPage as number}
+          onChange={setCurrentPage}
+        />
+      </div>
       <Modal
         isOpen={isOpen}
         onOpenChange={onOpenChange}

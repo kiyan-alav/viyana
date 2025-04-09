@@ -15,12 +15,12 @@ import {
   ModalBody,
   ModalFooter,
 } from "@heroui/modal";
-import { useDisclosure } from "@heroui/react";
+import { Pagination, useDisclosure } from "@heroui/react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { useEffect, useState } from "react";
 import { getOrderListFromServer } from "@/redux/slice/MyAccountSlice";
 import moment from "jalali-moment";
-import { OrdersData } from "@/redux/slice/types/myAccount.types";
+import { OrdersDataItem } from "@/redux/slice/types/myAccount.types";
 
 const tableColumns = [
   { label: "سفارش", key: "order" },
@@ -36,11 +36,14 @@ function UserOrdersTable() {
   const { ordersData } = useAppSelector((state) => state.myAccount);
   const dispatch = useAppDispatch();
 
-  const [order, setOrder] = useState<OrdersData | undefined>();
+  const [order, setOrder] = useState<OrdersDataItem | undefined>();
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
-    dispatch(getOrderListFromServer());
-  }, [dispatch]);
+    dispatch(getOrderListFromServer({ page: currentPage }));
+  }, [dispatch, currentPage]);
+
+  const orderDataList = (ordersData?.data ?? []) as OrdersDataItem[];
 
   return (
     <>
@@ -58,7 +61,7 @@ function UserOrdersTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {ordersData.map((order) => (
+          {orderDataList.map((order) => (
             <TableRow key={order._id}>
               <TableCell>{order.orderNumber}</TableCell>
               <TableCell>
@@ -91,6 +94,14 @@ function UserOrdersTable() {
           ))}
         </TableBody>
       </Table>
+      <div className="ltrClass my-8 flex justify-center">
+        <Pagination
+          color="primary"
+          page={currentPage}
+          total={ordersData?.totalPage as number}
+          onChange={setCurrentPage}
+        />
+      </div>
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="lg">
         <ModalContent>
           {(onClose) => (

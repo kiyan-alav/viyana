@@ -28,8 +28,11 @@ export const getInitialData = async function () {
   return await axiosInstance.get(INITIAL);
 };
 
-export const getProductList = async function () {
-  return await axiosInstance.get(`${PRODUCT}/list`);
+export const getProductList = async function (params?: {
+  page?: number;
+  limit?: number;
+}) {
+  return await axiosInstance.get(`${PRODUCT}/list`, {params});
 };
 
 export const getProductDetails = async function (id: string) {

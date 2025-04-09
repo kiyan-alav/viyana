@@ -25,6 +25,7 @@ import {
 } from "@heroui/modal";
 import {
   Chip,
+  Pagination,
   Select,
   Selection,
   SelectItem,
@@ -75,6 +76,7 @@ function AdminUserOrderTable({ id }: { id: string }) {
   const [selectedStatuses, setSelectedStatuses] = useState<
     Record<string, Selection>
   >({});
+  const [currentPage, setCurrentPage] = useState(1);
 
   const orderStatusText = function (status: string): {
     status: string;
@@ -168,9 +170,16 @@ function AdminUserOrderTable({ id }: { id: string }) {
 
   useEffect(() => {
     if (id) {
-      dispatch(getUserOrdersListFromServer(id));
+      dispatch(
+        getUserOrdersListFromServer({
+          id,
+          params: { page: currentPage },
+        })
+      );
     }
-  }, [dispatch, id]);
+  }, [dispatch, id, currentPage]);
+
+  const userOrderData = (userOrderList?.data ?? []) as UserOrderItem[];
 
   return (
     <>
@@ -191,7 +200,7 @@ function AdminUserOrderTable({ id }: { id: string }) {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {userOrderList.map((order: UserOrderItem, idx) => (
+          {userOrderData.map((order: UserOrderItem, idx) => (
             <TableRow key={order._id}>
               <TableCell>{idx + 1}</TableCell>
               <TableCell>{order.orderNumber}</TableCell>
@@ -247,6 +256,14 @@ function AdminUserOrderTable({ id }: { id: string }) {
           ))}
         </TableBody>
       </Table>
+      <div className="ltrClass my-8 flex justify-center">
+        <Pagination
+          color="primary"
+          page={currentPage}
+          total={userOrderList?.totalPage as number}
+          onChange={setCurrentPage}
+        />
+      </div>
       <Modal isOpen={isOpenOrderInfo} onOpenChange={onOpenChangeOrderInfo}>
         <ModalContent>
           {(onClose) => (

@@ -17,7 +17,7 @@ import {
   ModalBody,
   ModalFooter,
 } from "@heroui/modal";
-import { useDisclosure } from "@heroui/react";
+import { Pagination, useDisclosure } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
 import { Input } from "@heroui/input";
@@ -30,6 +30,7 @@ import {
   getCategoryListFromServer,
   postNewCategoryToServer,
 } from "@/redux/slice/AdminSlice";
+import { CategoryItem } from "@/redux/slice/types/mainSlice.types";
 
 const tableColumns = [
   { label: "ردیف", key: "index" },
@@ -51,6 +52,7 @@ function AdminCategoryTable() {
   >(null);
   const [isEdit, setIsEdit] = useState(false);
   const [categoryId, setCategoryId] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const onFileSelectCategoryImage = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -127,8 +129,10 @@ function AdminCategoryTable() {
   };
 
   useEffect(() => {
-    dispatch(getCategoryListFromServer());
-  }, [dispatch]);
+    dispatch(getCategoryListFromServer({ page: currentPage }));
+  }, [dispatch, currentPage]);
+
+  const categoryData = (categoryList?.data ?? []) as CategoryItem[];
 
   return (
     <div className="flex flex-col gap-4">
@@ -153,7 +157,7 @@ function AdminCategoryTable() {
           ))}
         </TableHeader>
         <TableBody emptyContent="چیزی برای نمایش وجود ندارد">
-          {categoryList.map((category, index) => (
+          {categoryData.map((category, index) => (
             <TableRow key={category._id}>
               <TableCell>{index + 1}</TableCell>
               <TableCell>
@@ -195,6 +199,14 @@ function AdminCategoryTable() {
           ))}
         </TableBody>
       </Table>
+      <div className="ltrClass my-8 flex justify-center">
+        <Pagination
+          color="primary"
+          page={currentPage}
+          total={categoryList?.totalPage as number}
+          onChange={setCurrentPage}
+        />
+      </div>
       <Modal
         isOpen={isOpen}
         onOpenChange={onOpenChange}

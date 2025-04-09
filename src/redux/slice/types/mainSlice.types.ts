@@ -1,3 +1,5 @@
+import { PaginatedResponse } from "./adminSlice.types";
+
 export interface BannerItem {
   _id: string;
   link: string;
@@ -23,6 +25,8 @@ export interface ProductItem {
   details: string;
   productImages: string[];
 }
+
+export type ProductDataCollection = PaginatedResponse<ProductItem>;
 
 export interface InitialData {
   discountProduct: ProductItem[] | [];

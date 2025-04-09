@@ -8,7 +8,7 @@ import {
 } from "@/services/myAccount/patch";
 import { getMeFromServer } from "./AuthSlice";
 import { getOrderList } from "@/services/myAccount/get";
-import { OrdersData } from "@/redux/slice/types/myAccount.types";
+import { OrderData } from "@/redux/slice/types/myAccount.types";
 
 export const changePasswordAccountToServer = createAsyncThunk(
   "myAccount/changeAccountPasswordToServer",
@@ -34,8 +34,8 @@ export const changeAccountInfoToServer = createAsyncThunk(
 
 export const getOrderListFromServer = createAsyncThunk(
   "myAccount/getOrderListFromServer",
-  async () => {
-    const response = await getOrderList();
+  async (params?: { page?: number; limit?: number }) => {
+    const response = await getOrderList(params);
     if (response.status === 200) {
       return response.data.data;
     }
@@ -43,11 +43,11 @@ export const getOrderListFromServer = createAsyncThunk(
 );
 
 interface InitialState {
-  ordersData: OrdersData[] | [];
+  ordersData: OrderData | null;
 }
 
 const initialState: InitialState = {
-  ordersData: [],
+  ordersData: null,
 };
 
 const myAccountSlice = createSlice({
