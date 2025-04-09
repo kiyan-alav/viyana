@@ -57,11 +57,6 @@ function AdminUserOrderTable({id}: { id: string }) {
 
     const [orderInfo, setOrderInfo] = useState<Item[]>([])
     const [selectedStatuses, setSelectedStatuses] = useState<Record<string, Selection>>( {});
-    const [tempStatusChange, setTempStatusChange] = useState<{
-        orderId: string;
-        newStatus: "PENDING" | "ACCEPTED" | "CANCELED";
-    } | null>(null);
-
 
 
     const orderStatusText = function (status): {
@@ -147,7 +142,7 @@ function AdminUserOrderTable({id}: { id: string }) {
     return (
         <>
             <h2 className="text-lg md:text-xl xl:text-2xl font-bold text-palette-50">
-                سفارشات {`${userOrderList[0]?.user.firstName} ${userOrderList[0]?.user.lastName}`}
+                سفارشات کاربر
             </h2>
             <Table
                 classNames={{
@@ -179,8 +174,7 @@ function AdminUserOrderTable({id}: { id: string }) {
                                     selectedKeys={selectedStatuses[order._id] || new Set([order.status])}
                                     onSelectionChange={(selected) => {
                                         const newStatus = Array.from(selected)[0] as "PENDING" | "ACCEPTED" | "CANCELED";
-                                        setTempStatusChange({ orderId: order._id, newStatus });
-                                        confirmStatusChange(order._id, newStatus); // تایید گرفتن از کاربر
+                                        confirmStatusChange(order._id, newStatus);
                                     }}
                                     classNames={{
                                         trigger: `${getStatusColor(order.status)} data-[hover=true]:${getStatusBgColor(order.status)}`
