@@ -226,11 +226,7 @@ function NewProduct() {
                 key={index}
                 className="relative border border-solid rounded-lg w-36 h-24"
               >
-                <Image
-                  src={img as string}
-                  alt={`category-${index}`}
-                  fill
-                />
+                <Image src={img as string} alt={`category-${index}`} fill />
                 <button
                   onClick={() => removeImage(index)}
                   className="absolute top-1 right-1 bg-red-500 text-white text-xs p-1 rounded-full w-5 h-5"

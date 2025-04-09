@@ -24,7 +24,7 @@ export async function PATCH(
     comment.status = "REJECTED";
     await comment.save();
 
-    return Response.json({message: "نظر با موفقیت رد شد"}, { status: 200 });
+    return Response.json({ message: "نظر با موفقیت رد شد" }, { status: 200 });
   } catch (error) {
     return Response.json({ message: error }, { status: 500 });
   }

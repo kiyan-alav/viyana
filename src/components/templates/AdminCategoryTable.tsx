@@ -239,7 +239,7 @@ function AdminCategoryTable() {
                       </span>
                     </label>
                   )}
-                  
+
                   {categoryImgFile && (
                     <div className="border border-solid rounded-lg w-36 h-24 relative">
                       <Image

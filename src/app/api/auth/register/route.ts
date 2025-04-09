@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     if (existingUser) {
       return Response.json(
         { message: "کاربری با این ایمیل یا موبایل وجود دارد" },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -39,14 +39,14 @@ export async function POST(req: Request) {
       { message: "کاربر جدید با موفقیت ایجاد شد" },
       {
         status: 201,
-      },
+      }
     );
   } catch (error) {
     return Response.json(
       { message: error },
       {
         status: 500,
-      },
+      }
     );
   }
 }

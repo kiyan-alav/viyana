@@ -15,7 +15,7 @@ export default function UserLayout({
   children: React.ReactNode;
 }>) {
   const dispatch = useAppDispatch();
-  const {userInfo} = useAppSelector(state => state.auth)
+  const { userInfo } = useAppSelector((state) => state.auth);
 
   const pathname = usePathname();
   const router = useRouter();

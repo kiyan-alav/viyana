@@ -34,29 +34,29 @@ export type ProductData = {
   title: string;
   price: number;
   category: {
-    _id: string,
-    name: string
-  },
-  stock: number
-  discount: number
-  specifications: string
-  details: string
-  productImages: string[]
-}
+    _id: string;
+    name: string;
+  };
+  stock: number;
+  discount: number;
+  specifications: string;
+  details: string;
+  productImages: string[];
+};
 
 export type CommentProductData = {
-  _id: string,
-  rate: number,
-  commentBody: string
+  _id: string;
+  rate: number;
+  commentBody: string;
   user: {
-    _id: string,
-    firstName: string
-    lastName: string
-    avatar: string
-  }
-}
+    _id: string;
+    firstName: string;
+    lastName: string;
+    avatar: string;
+  };
+};
 
 export interface ProductDetails {
-  product: ProductData[];
+  product: ProductData;
   commentProduct: CommentProductData[];
 }

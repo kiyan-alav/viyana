@@ -22,8 +22,8 @@ function AdminLayout({
   const pathname = usePathname();
 
   useEffect(() => {
-    dispatch(getMeFromServer())
-  }, [dispatch])
+    dispatch(getMeFromServer());
+  }, [dispatch]);
 
   return (
     <div className="bg-gray-100 h-screen">

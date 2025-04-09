@@ -20,7 +20,11 @@ import { Icon } from "@iconify/react";
 import Swal from "sweetalert2";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { useEffect, useState } from "react";
-import { acceptCommentToServer, getCommentListFromServer, rejectCommentToServer } from "@/redux/slice/AdminSlice";
+import {
+  acceptCommentToServer,
+  getCommentListFromServer,
+  rejectCommentToServer,
+} from "@/redux/slice/AdminSlice";
 import moment from "moment-jalaali";
 
 moment.loadPersian({ usePersianDigits: false });
@@ -55,7 +59,7 @@ function AdminCommentTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        dispatch(acceptCommentToServer(id))
+        dispatch(acceptCommentToServer(id));
       }
     });
   };
@@ -73,7 +77,7 @@ function AdminCommentTable() {
       },
     }).then(({ value }) => {
       if (value) {
-        dispatch(rejectCommentToServer(id))
+        dispatch(rejectCommentToServer(id));
       }
     });
   };
@@ -158,12 +162,12 @@ function AdminCommentTable() {
                       </button>
                     </>
                   )}
-                  {
-                    comment.status === "ACCEPTED" && <Chip color="success">تایید شده</Chip>
-                  }
-                  {
-                    comment.status === "REJECTED" && <Chip color="danger">رد شده</Chip>
-                  }
+                  {comment.status === "ACCEPTED" && (
+                    <Chip color="success">تایید شده</Chip>
+                  )}
+                  {comment.status === "REJECTED" && (
+                    <Chip color="danger">رد شده</Chip>
+                  )}
                 </div>
               </TableCell>
             </TableRow>

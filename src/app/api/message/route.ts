@@ -31,7 +31,10 @@ export async function POST(req: Request) {
     }
 
     if (!user || !user.isActive) {
-      return Response.json({ message: "حساب کاربری شما غیرفعال شده است" }, { status: 403 });
+      return Response.json(
+        { message: "حساب کاربری شما غیرفعال شده است" },
+        { status: 403 }
+      );
     }
 
     await Message.create({ sender, email, title, text });

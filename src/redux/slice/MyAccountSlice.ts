@@ -7,8 +7,8 @@ import {
   ChangeAccountInfoParams,
 } from "@/services/myAccount/patch";
 import { getMeFromServer } from "./AuthSlice";
-import {getOrderList} from "@/services/myAccount/get";
-import {OrdersData} from "@/redux/slice/types/myAccount.types";
+import { getOrderList } from "@/services/myAccount/get";
+import { OrdersData } from "@/redux/slice/types/myAccount.types";
 
 export const changePasswordAccountToServer = createAsyncThunk(
   "myAccount/changeAccountPasswordToServer",
@@ -23,29 +23,32 @@ export const changePasswordAccountToServer = createAsyncThunk(
 
 export const changeAccountInfoToServer = createAsyncThunk(
   "myAccount/changeAccountInfoToServer",
-  async (data: ChangeAccountInfoParams, {dispatch}) => {
+  async (data: ChangeAccountInfoParams, { dispatch }) => {
     const response = await changeAccountInfo(data);
     if (response.status === 200) {
       toast.success(response.data.message, TOAST_OPTIONS);
-      dispatch(getMeFromServer())
+      dispatch(getMeFromServer());
     }
   }
 );
 
-export const getOrderListFromServer = createAsyncThunk("myAccount/getOrderListFromServer", async () => {
-    const response = await getOrderList()
-    if(response.status === 200){
-        return response.data.data
+export const getOrderListFromServer = createAsyncThunk(
+  "myAccount/getOrderListFromServer",
+  async () => {
+    const response = await getOrderList();
+    if (response.status === 200) {
+      return response.data.data;
     }
-})
+  }
+);
 
 interface InitialState {
-    ordersData: OrdersData[] | []
+  ordersData: OrdersData[] | [];
 }
 
 const initialState: InitialState = {
-    ordersData: []
-}
+  ordersData: [],
+};
 
 const myAccountSlice = createSlice({
   name: "myAccount",
@@ -53,9 +56,9 @@ const myAccountSlice = createSlice({
   reducers: {},
 
   extraReducers: (builder) => {
-      builder.addCase(getOrderListFromServer.fulfilled, (state, action) => {
-          state.ordersData = action.payload
-      })
+    builder.addCase(getOrderListFromServer.fulfilled, (state, action) => {
+      state.ordersData = action.payload;
+    });
   },
 });
 

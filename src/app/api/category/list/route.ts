@@ -4,7 +4,7 @@ import Category from "@/models/Category";
 export async function GET() {
   try {
     await connectToDB();
-    
+
     const categoryList = await Category.aggregate([
       {
         $lookup: {

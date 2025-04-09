@@ -5,7 +5,8 @@ import {
   ADMIN_COMMENT,
   ADMIN_DASHBOARD,
   ADMIN_MESSAGE,
-  ADMIN_PRODUCT, ADMIN_USER,
+  ADMIN_PRODUCT,
+  ADMIN_USER,
 } from "@/services/endPoints";
 
 export const getDashboardData = async function () {

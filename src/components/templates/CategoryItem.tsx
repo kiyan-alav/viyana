@@ -7,7 +7,7 @@ interface CategoryItemProps {
   _id: string;
   image: string;
   name: string;
-  productCount: number
+  productCount: number;
 }
 
 function CategoryItem({ _id, image, name, productCount }: CategoryItemProps) {

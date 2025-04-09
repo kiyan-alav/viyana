@@ -80,7 +80,9 @@ function EditProduct({ params }: { params: { id: string } }) {
 
   const removeImage = (index: number) => {
     setProductImgFiles((prev) => prev.filter((_, i) => i !== index) as File[]);
-    setProductImgDisplays((prev) => prev.filter((_, i) => i !== index) as string[]);
+    setProductImgDisplays(
+      (prev) => prev.filter((_, i) => i !== index) as string[]
+    );
   };
 
   const editProductHandler = async function () {

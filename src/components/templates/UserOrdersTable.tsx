@@ -16,11 +16,11 @@ import {
   ModalFooter,
 } from "@heroui/modal";
 import { useDisclosure } from "@heroui/react";
-import {useAppDispatch, useAppSelector} from "@/redux/hooks";
-import {useEffect, useState} from "react";
-import {getOrderListFromServer} from "@/redux/slice/MyAccountSlice";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { useEffect, useState } from "react";
+import { getOrderListFromServer } from "@/redux/slice/MyAccountSlice";
 import moment from "jalali-moment";
-import {OrdersData} from "@/redux/slice/types/myAccount.types";
+import { OrdersData } from "@/redux/slice/types/myAccount.types";
 
 const tableColumns = [
   { label: "سفارش", key: "order" },
@@ -30,34 +30,17 @@ const tableColumns = [
   { label: "", key: "action" },
 ];
 
-const rows = [
-  {
-    key: 1,
-    order: "#3203",
-    date: "۲۷ اسفند ۱۳۹۹",
-    status: "تکمیل شده",
-    total: "۱۶,۹۵۰.۰۰ دلار برای ۹۳ کالا",
-  },
-  {
-    key: 12,
-    order: "#3204",
-    date: "29 اسفند ۱۳۹۹",
-    status: "در حال انجام",
-    total: "۱۶,۹۵۰.۰۰ دلار برای ۹۳ کالا",
-  },
-];
-
 function UserOrdersTable() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
-  const {ordersData} = useAppSelector(state => state.myAccount)
-  const dispatch = useAppDispatch()
+  const { ordersData } = useAppSelector((state) => state.myAccount);
+  const dispatch = useAppDispatch();
 
-  const [order, setOrder] = useState<OrdersData | undefined>()
+  const [order, setOrder] = useState<OrdersData | undefined>();
 
   useEffect(() => {
-    dispatch(getOrderListFromServer())
-  }, [dispatch])
+    dispatch(getOrderListFromServer());
+  }, [dispatch]);
 
   return (
     <>
@@ -78,14 +61,26 @@ function UserOrdersTable() {
           {ordersData.map((order) => (
             <TableRow key={order._id}>
               <TableCell>{order.orderNumber}</TableCell>
-              <TableCell>{moment(order.createdAt, 'YYYY/MM/DD').locale('fa').format('jD jMMMM jYYYY')}</TableCell>
-              <TableCell>{order.status === "PENDING" ? "در انتظار تایید" : order.status === "ACCEPTED" ? "تایید شده" : "رد شده"}</TableCell>
-              <TableCell>{`${order.totalPrice.toLocaleString("ir-fa")} تومان برای ${order.totalQuantity} کالا`}</TableCell>
+              <TableCell>
+                {moment(order.createdAt, "YYYY/MM/DD")
+                  .locale("fa")
+                  .format("jD jMMMM jYYYY")}
+              </TableCell>
+              <TableCell>
+                {order.status === "PENDING"
+                  ? "در انتظار تایید"
+                  : order.status === "ACCEPTED"
+                  ? "تایید شده"
+                  : "رد شده"}
+              </TableCell>
+              <TableCell>{`${order.totalPrice.toLocaleString(
+                "ir-fa"
+              )} تومان برای ${order.totalQuantity} کالا`}</TableCell>
               <TableCell>
                 <Button
                   onPress={() => {
-                    onOpen()
-                    setOrder(order)
+                    onOpen();
+                    setOrder(order);
                   }}
                   className="text-[13px] md:text-sm leading-4 flex items-center cursor-pointer transition ease-in-out duration-300 font-semibold text-center justify-center border-0 border-transparent rounded-md bg-palette-50 text-white px-4 py-2.5 hover:text-white hover:bg-gray-600 hover:shadow w-max"
                 >
@@ -117,7 +112,9 @@ function UserOrdersTable() {
                     تاریخ پرداخت
                   </h3>
                   <p className="text-palette-50 text-sm lg:text-base font-medium">
-                    {moment(order?.createdAt, 'YYYY/MM/DD').locale('fa').format('jD jMMMM jYYYY')}
+                    {moment(order?.createdAt, "YYYY/MM/DD")
+                      .locale("fa")
+                      .format("jD jMMMM jYYYY")}
                   </p>
                 </div>
                 <div className="flex flex-col gap-4">
@@ -125,21 +122,29 @@ function UserOrdersTable() {
                     جزئیات اقلام
                   </h3>
                   <div className="flex flex-col gap-4">
-                    {
-                      order?.items.map(item => <div className="flex items-center">
+                    {order?.items.map((item) => (
+                      <div className="flex items-center" key={item._id}>
                         <h4 className="flex-1 text-palette-50 text-sm lg:text-base font-medium">
                           {item.product.title} ({item.quantity}×)
                         </h4>
                         <div className="flex flex-col items-end">
                           <p className="text-palette-50 text-sm lg:text-base">
-                            {(item.product.price * item.quantity).toLocaleString("ir-fa")} تومان
+                            {(
+                              item.product.price * item.quantity
+                            ).toLocaleString("ir-fa")}{" "}
+                            تومان
                           </p>
                           <p className="text-palette-50 text-sm lg:text-base">
-                            {(item.product.price * item.product.discount / 100 * item.quantity).toLocaleString("ir-fa")} تومان تخفیف
+                            {(
+                              ((item.product.price * item.product.discount) /
+                                100) *
+                              item.quantity
+                            ).toLocaleString("ir-fa")}{" "}
+                            تومان تخفیف
                           </p>
                         </div>
-                      </div>)
-                    }
+                      </div>
+                    ))}
                   </div>
                 </div>
               </ModalBody>

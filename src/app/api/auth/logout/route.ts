@@ -24,20 +24,20 @@ export async function POST() {
       },
       {
         status: 200,
-      },
+      }
     );
 
     response.headers.append(
       "Set-Cookie",
-      "accessToken=; Path=/; HttpOnly; SameSite=Strict",
+      "accessToken=; Path=/; HttpOnly; SameSite=Strict"
     );
     response.headers.append(
       "Set-Cookie",
-      "refreshToken=; Path=/; HttpOnly; SameSite=Strict",
+      "refreshToken=; Path=/; HttpOnly; SameSite=Strict"
     );
     response.headers.append(
       "Set-Cookie",
-      `role=; Path=/; Path=/; HttpOnly; SameSite=Strict`,
+      `role=; Path=/; Path=/; HttpOnly; SameSite=Strict`
     );
 
     return response;

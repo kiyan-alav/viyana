@@ -3,7 +3,8 @@ import {
   COMMENT,
   LOGIN_USER,
   LOGOUT_USER,
-  MESSAGE, ORDER,
+  MESSAGE,
+  ORDER,
   REGISTER_USER,
 } from "../endPoints";
 
@@ -35,8 +36,8 @@ export type SendComment = {
 };
 
 export type ApplyOrder = {
-  items: {product: string, quantity: number}[]
-}
+  items: { product: string; quantity: number }[];
+};
 
 export const loginUser = async function (data: LoginUser) {
   return await axiosInstance.post(LOGIN_USER, data);
