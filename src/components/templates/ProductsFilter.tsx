@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { Select, SelectItem, Slider, Switch } from "@heroui/react";
+import { Select, SelectItem, Switch } from "@heroui/react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { getCategoryListFromServer } from "@/redux/slice/MainSlice";
 
@@ -28,17 +28,6 @@ function ProductsFilter() {
               ))}
             </Select>
           )}
-        </div>
-        <div className="ltrClass">
-          <Slider
-            className="max-w-md"
-            defaultValue={0.4}
-            maxValue={1}
-            minValue={0}
-            label="...قیمت تا"
-            size="md"
-            step={0.01}
-          />
         </div>
         <div className="">
           <Switch>فقط کالاهای موجود</Switch>
