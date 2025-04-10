@@ -31,6 +31,8 @@ export const getInitialData = async function () {
 export const getProductList = async function (params?: {
   page?: number;
   limit?: number;
+  categoryId?: string;
+  inStockOnly?: boolean;
 }) {
   return await axiosInstance.get(`${PRODUCT}/list`, {params});
 };
