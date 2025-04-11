@@ -1,18 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MAIN_PATH } from "@/routes/path";
-import TestProduct from "@/public/images/sample.webp";
+import { SelectedProductTypes } from "../templates/ProductDetailsContent";
+import { Icon } from "@iconify/react/dist/iconify.js";
 
-function HorizontalProductCard() {
+function HorizontalProductCard({ product, quantity }: SelectedProductTypes) {
   return (
     <Link href={`${MAIN_PATH.productDetail("1")}`} className="block">
       <div className="flex justify-between">
-        <div className="w-20 h-20">
-          <Image src={TestProduct} alt="logo" className="w-full h-full" />
+        <div className="w-20 h-20 relative">
+          <Image src={product.image} alt="logo" fill />
         </div>
-        <div className="flex flex-col gap-4">
-          <p className="">نام محصول</p>
-          <p className="">2/000/000</p>
+        <div className="flex flex-col">
+          <p className="">{product.title}</p>
+          <p className="flex items-center">
+            {quantity}
+            <Icon icon="ic:baseline-close" width="16" height="16" />
+          </p>
         </div>
       </div>
     </Link>

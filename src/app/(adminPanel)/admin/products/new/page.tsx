@@ -150,7 +150,7 @@ function NewProduct() {
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
             isLoading={isLoading}
-            items={categoryList}
+            items={categoryList?.data}
             scrollRef={scrollerRef}
             onOpenChange={setIsOpen}
             selectedKeys={category}

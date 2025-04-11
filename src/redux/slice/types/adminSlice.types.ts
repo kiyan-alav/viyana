@@ -4,7 +4,6 @@ export interface PaginatedResponse<T> extends Paginate {
   data: T[];
 }
 
-
 export type EditFormDataToServerParam = {
   id: string;
   data: FormData;

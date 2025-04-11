@@ -24,6 +24,10 @@ export const getCategoryList = async function () {
   return await axiosInstance.get(`${CATEGORY}/list`);
 };
 
+export const getSingleCategory = async function (id: string) {
+  return await axiosInstance.get(`${CATEGORY}/${id}`);
+};
+
 export const getInitialData = async function () {
   return await axiosInstance.get(INITIAL);
 };
@@ -34,7 +38,7 @@ export const getProductList = async function (params?: {
   categoryId?: string;
   inStockOnly?: boolean;
 }) {
-  return await axiosInstance.get(`${PRODUCT}/list`, {params});
+  return await axiosInstance.get(`${PRODUCT}/list`, { params });
 };
 
 export const getProductDetails = async function (id: string) {

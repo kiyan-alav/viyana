@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -18,6 +18,7 @@ import { User } from "@heroui/user";
 import { Icon } from "@iconify/react";
 import HorizontalProductCard from "./HorizontalProductCard";
 import logo from "@/public/images/logo.png";
+import { SelectedProductTypes } from "../templates/ProductDetailsContent";
 
 interface IHeaderProps {
   isTokenExist: boolean;
@@ -38,11 +39,30 @@ function Header({ isTokenExist }: IHeaderProps) {
 
   const { userInfo } = useAppSelector((state) => state.auth);
 
+  const [productsCount, setProductCount] = useState(0);
+  const [productList, setProductList] = useState<SelectedProductTypes[]>([]);
+
   useEffect(() => {
     if (isTokenExist) {
       dispatch(getMeFromServer());
     }
   }, [dispatch, isTokenExist]);
+
+  useEffect(() => {
+    const updateCount = () => {
+      const storedProducts = JSON.parse(
+        localStorage.getItem("products") || "[]"
+      );
+      setProductList(storedProducts);
+      setProductCount(storedProducts.length);
+    };
+
+    updateCount();
+
+    window.addEventListener("productUpdated", updateCount);
+
+    return () => window.removeEventListener("productUpdated", updateCount);
+  }, []);
 
   return (
     <>
@@ -88,7 +108,7 @@ function Header({ isTokenExist }: IHeaderProps) {
         </div>
         <div className="flex items-center gap-4">
           <button onClick={onOpenShoppingCard}>
-            <Badge color="primary" content="5">
+            <Badge color="primary" content={productsCount}>
               <span>
                 <Icon
                   icon="icon-park-outline:shopping"
@@ -171,10 +191,9 @@ function Header({ isTokenExist }: IHeaderProps) {
               <DrawerBody className="mt-16">
                 {!false ? (
                   <div className="flex flex-col gap-8">
-                    <HorizontalProductCard />
-                    <HorizontalProductCard />
-                    <HorizontalProductCard />
-                    <HorizontalProductCard />
+                    {productList.map((item) => (
+                      <HorizontalProductCard key={item.product.id} {...item} />
+                    ))}
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center gap-4 h-full">

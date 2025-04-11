@@ -5,7 +5,7 @@ import { verifyAccessToken } from "@/utils/auth";
 import { paginate } from "@/utils/paginate";
 
 interface IJwtPayload {
-    id: string
+  id: string;
 }
 
 export async function GET(req: Request) {
@@ -13,7 +13,9 @@ export async function GET(req: Request) {
     await connectToDB();
     const cookieStore = await cookies();
     const accessToken = cookieStore.get("accessToken")?.value;
-    const isValidAccessToken = verifyAccessToken(accessToken as string) as IJwtPayload;
+    const isValidAccessToken = verifyAccessToken(
+      accessToken as string
+    ) as IJwtPayload;
     if (!isValidAccessToken) {
       return Response.json(
         { message: "خطا در عملیات احراز هویت" },

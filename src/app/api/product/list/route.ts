@@ -1,7 +1,7 @@
 import connectToDB from "@/configs/db";
 import Product from "@/models/Product";
 import { paginate } from "@/utils/paginate";
-import {isValidObjectId} from "mongoose";
+import { isValidObjectId } from "mongoose";
 
 export async function GET(req: Request) {
   try {
@@ -13,7 +13,7 @@ export async function GET(req: Request) {
     const categoryId = searchParams.get("categoryId");
     const inStockOnly = searchParams.get("inStock");
 
-    const filter: { category?: string, stock?: number | { $ne: number }; } = {};
+    const filter: { category?: string; stock?: number | { $ne: number } } = {};
     if (categoryId && isValidObjectId(categoryId)) {
       filter.category = categoryId;
     }
