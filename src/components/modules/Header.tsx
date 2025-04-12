@@ -189,7 +189,7 @@ function Header({ isTokenExist }: IHeaderProps) {
             <>
               <DrawerHeader className="flex flex-col gap-1"></DrawerHeader>
               <DrawerBody className="mt-16">
-                {!false ? (
+                {productList.length !== 0 ? (
                   <div className="flex flex-col gap-8">
                     {productList.map((item) => (
                       <HorizontalProductCard key={item.product.id} {...item} />

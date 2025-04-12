@@ -1,8 +1,10 @@
 import MainLayout from "@/components/layouts/MainLayout";
-import React from "react";
+import ShoppingCartList from "@/components/modules/ShoppingCartList";
 
 function ShoppingCart() {
-  return <MainLayout>ShoppingCart</MainLayout>;
+    return <MainLayout>
+        <ShoppingCartList/>
+    </MainLayout>;
 }
 
 export default ShoppingCart;
