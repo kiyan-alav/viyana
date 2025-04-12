@@ -109,8 +109,8 @@ function AdminCommentTable() {
           {commentData.map((comment, index) => (
             <TableRow key={comment._id}>
               <TableCell>{index + 1}</TableCell>
-              <TableCell>{`${comment.user.firstName} ${comment.user.lastName}`}</TableCell>
-              <TableCell>{`${comment.product.title} ${comment.product.category.name}`}</TableCell>
+              <TableCell>{`${comment.user?.firstName} ${comment.user?.lastName}`}</TableCell>
+              <TableCell>{`${comment.product?.title ?? ""} ${comment.product?.category.name ?? ""}`}</TableCell>
               <TableCell>
                 <div className="flex flex-row-reverse justify-center">
                   {Array.from({ length: 5 }, (_, index) => {

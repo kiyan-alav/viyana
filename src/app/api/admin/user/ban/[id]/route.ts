@@ -2,7 +2,7 @@ import connectToDB from "@/configs/db";
 import { isValidObjectId } from "mongoose";
 import User from "@/models/User";
 
-export async function PUT(_: Request, { params }: { params: { id: string } }) {
+export async function PUT(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     await connectToDB();
     const { id } = await params;

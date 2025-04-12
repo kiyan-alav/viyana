@@ -1,3 +1,4 @@
+"use client";
 interface AdminDashboardBoxProps {
   title: string;
   icon: React.ReactNode;

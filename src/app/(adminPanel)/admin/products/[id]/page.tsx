@@ -14,10 +14,13 @@ import {
 } from "@/redux/slice/AdminSlice";
 import { useCategoryList } from "@/hooks/useCategoryList";
 import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
+import { useParams } from "next/navigation";
 
-function EditProduct({ params }: { params: { id: string } }) {
+function EditProduct() {
   const dispatch = useAppDispatch();
   const { singleProduct } = useAppSelector((state) => state.admin);
+
+  const params = useParams();
 
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState(0);
@@ -100,12 +103,14 @@ function EditProduct({ params }: { params: { id: string } }) {
       formData.append("productImages", file);
     });
 
-    dispatch(
-      editProductToServer({
-        data: formData,
-        id: params.id,
-      })
-    );
+    if (params.id) {
+      dispatch(
+        editProductToServer({
+          data: formData,
+          id: params.id as string,
+        })
+      );
+    }
   };
 
   useEffect(() => {
@@ -122,7 +127,9 @@ function EditProduct({ params }: { params: { id: string } }) {
   }, [singleProduct]);
 
   useEffect(() => {
-    dispatch(getSingleProductFromServer(params.id));
+    if (params.id) {
+      dispatch(getSingleProductFromServer(params.id as string));
+    }
   }, [dispatch, params.id]);
 
   return (
@@ -180,7 +187,7 @@ function EditProduct({ params }: { params: { id: string } }) {
                 "bg-white data-[hover=true]:bg-white group-data-[focus=true]:bg-white",
             }}
             isLoading={isLoading}
-            items={categoryList?.data}
+            items={categoryList?.data ?? []}
             scrollRef={scrollerRef}
             onOpenChange={setIsOpen}
             selectedKeys={category}

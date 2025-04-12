@@ -2,7 +2,11 @@ import MainLayout from "@/components/layouts/MainLayout";
 import ProductsFilter from "@/components/templates/ProductsFilter";
 import PublicProductSection from "@/components/templates/PublicProductSection";
 
-async function CategoryProductDetail({ params }: { params: { id: string } }) {
+async function CategoryProductDetail({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
 
   return (

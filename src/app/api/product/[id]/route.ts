@@ -3,7 +3,10 @@ import Comment from "@/models/Comment";
 import Product from "@/models/Product";
 import { isValidObjectId } from "mongoose";
 
-export async function GET(_: Request, { params }: { params: { id: string } }) {
+export async function GET(
+  _: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     await connectToDB();
     const { id } = await params;

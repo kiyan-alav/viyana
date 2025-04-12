@@ -61,6 +61,6 @@ export const sendComment = async function (data: SendComment) {
 
 export const applyOrder = async function (data: ApplyOrder) {
   return await axiosInstance.post(`${ORDER}/create`, {
-    items: data
+    items: data,
   });
 };

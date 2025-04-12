@@ -4,7 +4,7 @@ import { isValidObjectId } from "mongoose";
 
 export async function DELETE(
   _: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectToDB();

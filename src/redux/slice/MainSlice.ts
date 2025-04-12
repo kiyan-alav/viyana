@@ -1,11 +1,11 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import {
-    ApplyOrder,
-    applyOrder,
-    SendComment,
-    sendComment,
-    sendMessage,
-    SendMessage,
+  ApplyOrder,
+  applyOrder,
+  SendComment,
+  sendComment,
+  sendMessage,
+  SendMessage,
 } from "@/services/main/post";
 import { toast } from "react-toastify";
 import { TOAST_OPTIONS } from "@/utils/Toast";
@@ -112,12 +112,15 @@ export const getProductDetailsFromServer = createAsyncThunk(
   }
 );
 
-export const applyOrderToServer = createAsyncThunk("main/applyOrderToServer", async (data: ApplyOrder) => {
-    const response = await applyOrder(data)
-    if(response.status === 201){
-        toast.success(response.data.message, TOAST_OPTIONS);
+export const applyOrderToServer = createAsyncThunk(
+  "main/applyOrderToServer",
+  async (data: ApplyOrder) => {
+    const response = await applyOrder(data);
+    if (response.status === 201) {
+      toast.success(response.data.message, TOAST_OPTIONS);
     }
-})
+  }
+);
 
 interface InitialState {
   bannerList: BannerItem[] | [];
