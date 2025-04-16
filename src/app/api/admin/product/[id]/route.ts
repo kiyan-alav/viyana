@@ -36,7 +36,7 @@ export async function DELETE(
     }
 
     for (const product of foundedProduct.productImages) {
-      const imageName = product.split("/api/uploads/")[1]
+      const imageName = product.split("/api/uploads/")[1];
       const imagePath = path.join(process.cwd(), "uploads", imageName);
       try {
         await unlink(imagePath);
@@ -97,7 +97,7 @@ export async function PATCH(
 
     if (productImages.length > 0) {
       for (const product of foundedProduct.productImages) {
-        const imageName = product.split("/api/uploads/")[1]
+        const imageName = product.split("/api/uploads/")[1];
         const imagePath = path.join(process.cwd(), "uploads", imageName);
         try {
           await unlink(imagePath);

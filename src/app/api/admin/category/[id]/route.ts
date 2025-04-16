@@ -32,7 +32,7 @@ export async function DELETE(
     }
 
     if (category.image) {
-      const imageName = category.image.split("/api/uploads/")[1]
+      const imageName = category.image.split("/api/uploads/")[1];
       const imagePath = path.join(process.cwd(), "uploads", imageName);
       try {
         await unlink(imagePath);
@@ -76,7 +76,7 @@ export async function PATCH(
 
     if (image) {
       if (category.image) {
-        const imageName = category.image.split("/api/uploads/")[1]
+        const imageName = category.image.split("/api/uploads/")[1];
         const imagePath = path.join(process.cwd(), "uploads", imageName);
         try {
           await unlink(imagePath);
