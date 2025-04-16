@@ -36,7 +36,8 @@ export async function DELETE(
     }
 
     for (const product of foundedProduct.productImages) {
-      const imagePath = path.join(process.cwd(), "public", product);
+      const imageName = product.split("/api/uploads/")[1]
+      const imagePath = path.join(process.cwd(), "uploads", imageName);
       try {
         await unlink(imagePath);
       } catch (err) {
@@ -96,7 +97,8 @@ export async function PATCH(
 
     if (productImages.length > 0) {
       for (const product of foundedProduct.productImages) {
-        const imagePath = path.join(process.cwd(), "public", product);
+        const imageName = product.split("/api/uploads/")[1]
+        const imagePath = path.join(process.cwd(), "uploads", imageName);
         try {
           await unlink(imagePath);
         } catch (err) {
@@ -109,7 +111,7 @@ export async function PATCH(
       );
       if (validImages) {
         const uploadedImagePaths: string[] = [];
-        const uploadDir = path.join(process.cwd(), "public/uploads");
+        const uploadDir = path.join(process.cwd(), "uploads");
         await fs.promises.mkdir(uploadDir, { recursive: true });
 
         for (const image of validImages) {
@@ -120,7 +122,7 @@ export async function PATCH(
           const filePath = path.join(uploadDir, fileName);
           await writeFile(filePath, buffer);
 
-          uploadedImagePaths.push(`/uploads/${fileName}`);
+          uploadedImagePaths.push(`/api/uploads/${fileName}`);
         }
         updatedData.productImages = uploadedImagePaths;
       }

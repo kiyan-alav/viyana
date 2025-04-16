@@ -19,7 +19,7 @@
 
 /.idea
 
-/public/uploads/*
+/uploads/*
 
 # production
 /build

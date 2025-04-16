@@ -32,7 +32,8 @@ export async function DELETE(
     }
 
     if (category.image) {
-      const imagePath = path.join(process.cwd(), "public", category.image);
+      const imageName = category.image.split("/api/uploads/")[1]
+      const imagePath = path.join(process.cwd(), "uploads", imageName);
       try {
         await unlink(imagePath);
       } catch (err) {
@@ -75,7 +76,8 @@ export async function PATCH(
 
     if (image) {
       if (category.image) {
-        const imagePath = path.join(process.cwd(), "public", category.image);
+        const imageName = category.image.split("/api/uploads/")[1]
+        const imagePath = path.join(process.cwd(), "uploads", imageName);
         try {
           await unlink(imagePath);
         } catch (err) {
@@ -86,14 +88,14 @@ export async function PATCH(
       const bytes = await image.arrayBuffer();
       const buffer = Buffer.from(bytes);
 
-      const uploadDir = path.join(process.cwd(), "public/uploads");
+      const uploadDir = path.join(process.cwd(), "uploads");
       await fs.promises.mkdir(uploadDir, { recursive: true });
 
       const fileName = `${Date.now()}-${image.name}`;
       const filePath = path.join(uploadDir, fileName);
       await writeFile(filePath, buffer);
 
-      updatedData.image = `/uploads/${fileName}`;
+      updatedData.image = `/api/uploads/${fileName}`;
     }
 
     if (name) {

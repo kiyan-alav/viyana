@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     }
 
     const uploadedImagePaths: string[] = [];
-    const uploadDir = path.join(process.cwd(), "public/uploads");
+    const uploadDir = path.join(process.cwd(), "uploads");
     await fs.promises.mkdir(uploadDir, { recursive: true });
 
     for (const image of validImages) {
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       const filePath = path.join(uploadDir, fileName);
       await writeFile(filePath, buffer);
 
-      uploadedImagePaths.push(`/uploads/${fileName}`);
+      uploadedImagePaths.push(`/api/uploads/${fileName}`);
     }
 
     const newProduct = new Product({

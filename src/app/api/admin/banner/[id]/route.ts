@@ -32,7 +32,8 @@ export async function DELETE(
     }
 
     if (foundedBanner.image) {
-      const imagePath = path.join(process.cwd(), "public", foundedBanner.image);
+      const imageName = foundedBanner.image.split("/api/uploads/")[1]
+      const imagePath = path.join(process.cwd(), "uploads", imageName);
       try {
         await unlink(imagePath);
       } catch (err) {
@@ -73,7 +74,8 @@ export async function PATCH(
 
     if (file) {
       if (banner.image) {
-        const imagePath = path.join(process.cwd(), "public", banner.image);
+        const imageName = banner.image.split("/api/uploads/")[1]
+        const imagePath = path.join(process.cwd(), "uploads", imageName);
         try {
           await unlink(imagePath);
         } catch (err) {
@@ -91,7 +93,7 @@ export async function PATCH(
       const filePath = path.join(uploadDir, fileName);
       await writeFile(filePath, buffer);
 
-      updatedData.image = `/uploads/${fileName}`;
+      updatedData.image = `/api/uploads/${fileName}`;
     }
 
     if (link) updatedData.link = link;
