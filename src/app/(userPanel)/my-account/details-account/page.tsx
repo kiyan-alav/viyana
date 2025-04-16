@@ -41,7 +41,7 @@ function DetailsAccount() {
   const changeAccountInfoHandler = function (e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     Swal.fire({
-      title: "آیا از تایید رمز عبور جدید اطمینان داید؟",
+      title: "آیا از تایید اطلاعات اطمینان داید؟",
       icon: "warning",
       confirmButtonText: "بله",
       showCancelButton: true,

@@ -43,7 +43,7 @@ function UserOrdersTable() {
     dispatch(getOrderListFromServer({ page: currentPage }));
   }, [dispatch, currentPage]);
 
-  const orderDataList = (ordersData?.data ?? []) as OrdersDataItem[];
+  const orderDataList = (ordersData ?? []) as OrdersDataItem[];
 
   return (
     <>

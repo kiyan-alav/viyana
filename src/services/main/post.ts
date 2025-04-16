@@ -35,9 +35,7 @@ export type SendComment = {
   productId: string;
 };
 
-export type ApplyOrder = {
-  items: { product: string; quantity: number }[];
-};
+export type ApplyOrder = { product: string; quantity: number }[];;
 
 export const loginUser = async function (data: LoginUser) {
   return await axiosInstance.post(LOGIN_USER, data);

@@ -64,6 +64,16 @@ function Header({ isTokenExist }: IHeaderProps) {
     return () => window.removeEventListener("productUpdated", updateCount);
   }, []);
 
+  useEffect(() => {
+    if (isOpenShoppingCard) {
+      const storedProducts = JSON.parse(
+        localStorage.getItem("products") || "[]"
+      );
+      setProductList(storedProducts);
+      setProductCount(storedProducts.length);
+    }
+  }, [isOpenShoppingCard]);
+
   return (
     <>
       <div className="bg-white shadow-md py-8 flex items-center justify-around">

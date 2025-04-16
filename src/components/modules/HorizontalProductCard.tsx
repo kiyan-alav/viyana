@@ -6,7 +6,7 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 
 function HorizontalProductCard({ product, quantity }: SelectedProductTypes) {
   return (
-    <Link href={`${MAIN_PATH.productDetail("1")}`} className="block">
+    <Link href={`${MAIN_PATH.productDetail(product.id)}`} className="block">
       <div className="flex justify-between">
         <div className="w-20 h-20 relative">
           <Image src={product.image} alt="logo" fill />

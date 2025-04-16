@@ -111,9 +111,7 @@ function ShoppingCartList() {
     }).then((result) => {
       if (result.isConfirmed) {
         dispatch(
-          applyOrderToServer({
-            items: orderData,
-          })
+          applyOrderToServer(orderData)
         );
         localStorage.setItem("products", "[]");
         window.dispatchEvent(new Event("productUpdated"));
@@ -174,7 +172,7 @@ function ShoppingCartList() {
                 <div className="flex items-center border rounded-md overflow-hidden h-10">
                   <button
                     onClick={() => handleDecrease(item.product.id)}
-                    className="w-10 h-full flex items-center justify-center text-gray-700 hover:bg-palette-50"
+                    className="w-10 h-full flex items-center justify-center text-gray-700 hover:bg-palette-50 hover:text-white"
                   >
                     <Icon icon="ic:outline-minus" width="20" height="20" />
                   </button>
@@ -183,7 +181,7 @@ function ShoppingCartList() {
                   </span>
                   <button
                     onClick={() => handleIncrease(item.product.id)}
-                    className="w-10 h-full flex items-center justify-center text-gray-700 hover:bg-palette-50"
+                    className="w-10 h-full flex items-center justify-center text-gray-700 hover:bg-palette-50 hover:text-white"
                   >
                     <Icon icon="ic:outline-plus" width="20" height="20" />
                   </button>
@@ -233,7 +231,7 @@ function ShoppingCartList() {
           onClick={handleAddOrder}
           className="p-6 bg-green-600 rounded-lg text-white w-full"
         >
-          ثبت سفاری
+          ثبت سفارش
         </button>
       </div>
     </>

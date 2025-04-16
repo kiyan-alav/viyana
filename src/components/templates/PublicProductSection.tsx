@@ -22,6 +22,7 @@ function PublicProductSection({ categoryId }: PublicProductSectionProps) {
         page: currentPage,
         categoryId: categoryId ? categoryId : productFilter?.categoryId,
         inStockOnly: productFilter?.inStockOnly,
+        limit: 12,
       })
     );
   }, [dispatch, currentPage, productFilter]);
